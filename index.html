@@ -519,10 +519,16 @@
        SECTION 1: WHO I AM / MY VALUES
        ============================================================ */
     .sec-hero {
-      background-color: #000000;
+      background-color: #080808;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 96px 96px;
+      background-position: top center;
       color: var(--paper-white);
-      padding: 1px var(--page-gutter) 64px;
+      padding: 20px var(--page-gutter) 72px;
       position: relative;
+      border-bottom: 1px solid #1E1E1E;
     }
 
     .sec-hero .wrap {
@@ -537,35 +543,408 @@
       width: 100%;
     }
 
+    .hero-arch-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+      gap: 40px 48px;
+      align-items: stretch;
+      padding-top: 24px;
+    }
+
+    .hero-arch-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 28px 0;
+      border-top: 1px solid #2A2A2A;
+      border-bottom: 1px solid #2A2A2A;
+      min-width: 0;
+    }
+
+    .hero-arch-kicker {
+      margin: 0 0 20px 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #A8A8A2;
+      letter-spacing: 0.01em;
+    }
+
     .eyebrow-dark {
       font-family: var(--font-sans);
       font-weight: 500;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.2;
       text-transform: uppercase;
-      letter-spacing: 0.01em;
-      color: var(--paper-white);
-      margin: 39px 0 0 0;
+      letter-spacing: 0.04em;
+      color: #B8B8B2;
+      margin: 48px 0 0 0;
     }
 
     .hero-headline-stage {
       position: relative;
-      margin-top: 24px;
-      max-width: 1400px;
+      margin-top: 0;
+      max-width: 640px;
     }
 
     .hero-headline {
       margin: 0;
       font-family: var(--font-archivo);
-      font-variation-settings: "wdth" 70, "wght" 400;
-      font-stretch: 70%;
+      font-variation-settings: "wdth" 82, "wght" 400;
+      font-stretch: 82%;
       font-weight: 400;
-      font-size: clamp(32px, 3.88vw, 56px);
-      line-height: clamp(36px, 3.82vw, 55px);
-      letter-spacing: -0.015em;
+      font-size: clamp(28px, 2.75vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -0.018em;
+      text-wrap: balance;
       color: var(--paper-white);
       position: relative;
       z-index: 1;
+    }
+
+    .hero-arch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+      padding-top: 8px;
+    }
+
+    .hero-arch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      padding: 0 24px;
+      background-color: #F5F5F3;
+      color: #0E0E0E;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-arch-btn:hover {
+      background-color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .hero-arch-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: #E2E2DC;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.36);
+      padding-bottom: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .hero-arch-link:hover {
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    /* Architectural Plate Frame (Photo / Cross-Section Switcher) */
+    .hero-frame {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #111111;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      min-height: 430px;
+      overflow: hidden;
+    }
+
+    .hero-frame-crosshair {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .hero-frame-crosshair::before,
+    .hero-frame-crosshair::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .hero-frame-crosshair::before {
+      width: 100%;
+      height: 1px;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+    }
+
+    .hero-frame-crosshair::after {
+      height: 100%;
+      width: 1px;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+    }
+
+    .hero-frame-crosshair--tl { top: 10px; left: 10px; }
+    .hero-frame-crosshair--tr { top: 10px; right: 10px; }
+
+    .hero-frame-media {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 360px;
+      background: linear-gradient(135deg, #161616 0%, #0D0D0D 100%);
+      overflow: hidden;
+    }
+
+    .hero-frame-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.015);
+      transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-frame-img.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-frame-scrim {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 120px;
+      background: linear-gradient(to top, rgba(8, 8, 8, 0.88) 0%, rgba(8, 8, 8, 0.44) 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-frame-bar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      background: #0F0F0F;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-frame-caption {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #C8C8C2;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hero-view-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #171717;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .hero-view-btn {
+      height: 30px;
+      padding: 0 12px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      background: transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .hero-view-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .hero-view-btn[aria-pressed="true"] {
+      background: #F5F5F3;
+      color: #0E0E0E;
+      font-weight: 600;
+    }
+
+    /* Full-width Architectural Section & Engineering Strip below Hero Split */
+    .hero-arch-strip {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 300px repeat(3, minmax(0, 1fr));
+      border-top: 1px solid #2A2A2A;
+      border-bottom: 1px solid #2A2A2A;
+      background: rgba(14, 14, 14, 0.85);
+    }
+
+    .hero-strip-blueprint {
+      display: flex;
+      flex-direction: column;
+      border-inline-end: 1px solid #2A2A2A;
+      text-decoration: none;
+      color: inherit;
+      padding: 16px;
+      gap: 10px;
+      transition: background-color 180ms ease;
+    }
+
+    .hero-strip-blueprint:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .hero-strip-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #111111;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .hero-strip-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-strip-blueprint:hover .hero-strip-thumb img {
+      transform: scale(1.04);
+    }
+
+    .hero-strip-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #C8C8C2;
+    }
+
+    .hero-strip-title {
+      font-weight: 500;
+      color: #F2F2EC;
+    }
+
+    .hero-pillar {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      border-inline-end: 1px solid #2A2A2A;
+      min-width: 0;
+    }
+
+    .hero-pillar:last-child {
+      border-inline-end: none;
+    }
+
+    .hero-pillar-num {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: #8C8C86;
+    }
+
+    .hero-pillar-title {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    .hero-pillar-body {
+      margin: 6px 0 0 0;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #B4B4AE;
+    }
+
+    @media (max-width: 1120px) {
+      .hero-arch-split {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .hero-arch-copy {
+        padding: 20px 0 24px;
+      }
+      .hero-headline-stage {
+        max-width: 780px;
+      }
+      .hero-frame {
+        min-height: 360px;
+      }
+      .hero-arch-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-strip-blueprint {
+        border-bottom: 1px solid #2A2A2A;
+      }
+      .hero-pillar {
+        border-bottom: 1px solid #2A2A2A;
+      }
+      .hero-pillar:nth-child(2n) {
+        border-inline-end: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .sec-hero {
+        padding-top: 12px;
+        padding-bottom: 56px;
+        background-size: 56px 56px;
+      }
+      .hero-frame-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .hero-frame-caption {
+        white-space: normal;
+      }
+      .hero-arch-strip {
+        grid-template-columns: 1fr;
+      }
+      .hero-strip-blueprint,
+      .hero-pillar {
+        border-inline-end: none;
+      }
+      .hero-frame {
+        min-height: 290px;
+      }
+      .hero-frame-media {
+        min-height: 240px;
+      }
     }
 
     .hero-headline .italic-span {
@@ -1551,8 +1930,8 @@
     @media (max-width: 1199px) {
       .d { display: none; }
       .hero-headline {
-        font-size: clamp(32px, 5.2vw, 52px);
-        line-height: 1.04;
+        font-size: clamp(26px, 3.6vw, 38px);
+        line-height: 1.22;
       }
       .hero-stamp-cluster {
         left: auto;
@@ -1631,10 +2010,10 @@
         margin-top: 18px;
       }
       .hero-headline {
-        font-size: 34px;
-        line-height: 36px;
-        font-variation-settings: "wdth" 80, "wght" 400;
-        font-stretch: 80%;
+        font-size: 25px;
+        line-height: 1.28;
+        font-variation-settings: "wdth" 85, "wght" 400;
+        font-stretch: 85%;
       }
       .hero-headline .italic-span {
         font-size: 36px;
@@ -2252,16 +2631,102 @@
   </div>
 
   <main class="page-root">
-    <!-- SECTION 1: WHO I AM / MY VALUES -->
+    <!-- SECTION 1: ARCHITECTURAL HERO SHOWCASE / MY VALUES -->
     <section id="about" class="sec-hero" aria-label="About">
       <div class="wrap">
-        <div class="hero-headline-stage">
-          <h1 class="hero-headline">
-            I’m Lanya Kareem, an Interior Architect based in Southern<br class="d">
-            California, shaping residences, hospitality rooms, and cultural<br class="d">
-            spaces. I compose rooms with raw stone, timber, and daylight<br class="d">
-            so architecture ages with quiet permanence.
-          </h1>
+        <div class="hero-axis-rule" aria-hidden="true">
+          <div class="hero-axis-cell"><span class="hero-axis-mark">A</span><span>+0.00</span></div>
+          <div class="hero-axis-cell"><span class="hero-axis-mark">B</span><span>+12.00</span></div>
+          <div class="hero-axis-cell"><span class="hero-axis-mark">C</span><span>+24.00</span></div>
+          <div class="hero-axis-cell"><span class="hero-axis-mark">D</span><span>+36.00 · 1:100</span></div>
+        </div>
+        <div class="hero-arch-split">
+          <div class="hero-arch-copy">
+            <div>
+              <p class="hero-arch-kicker" id="hero-arch-kicker">Telarsazan · Architecture &amp; Building Engineering</p>
+              <div class="hero-headline-stage">
+                <h1 class="hero-headline">
+                  I’m Lanya Kareem, an Interior Architect based between Erbil and Dubai, shaping residences, hospitality rooms, and cultural spaces. I compose rooms with raw stone, timber, and daylight so architecture ages with quiet permanence.
+                </h1>
+              </div>
+            </div>
+            <div class="hero-arch-actions">
+              <a href="./work.html" class="hero-arch-btn" id="hero-cta-primary">Explore Projects</a>
+              <a href="./engineering.html" class="hero-arch-link" id="hero-cta-secondary">
+                <span id="hero-cta-secondary-text">Engineering Tools</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="hero-frame" id="hero-frame">
+            <span class="hero-frame-crosshair hero-frame-crosshair--tl" aria-hidden="true"></span>
+            <span class="hero-frame-crosshair hero-frame-crosshair--tr" aria-hidden="true"></span>
+            <div class="hero-frame-media">
+              <img
+                id="hero-img-photo"
+                class="hero-frame-img is-active"
+                src="./src/assets/images/hero_arch_pavilion_1798321117609.jpg"
+                alt="Contemporary cantilevered concrete and limestone villa pavilion at dusk with courtyard reflection pool"
+                loading="eager"
+                referrerpolicy="no-referrer"
+              >
+              <img
+                id="hero-img-plan"
+                class="hero-frame-img"
+                src="./src/assets/images/hero_arch_elevation_1798321119281.jpg"
+                alt="Orthographic architectural cross-section drawing showing column grid axes and cantilevered concrete slabs"
+                loading="eager"
+                referrerpolicy="no-referrer"
+              >
+              <div class="hero-frame-scrim" aria-hidden="true"></div>
+            </div>
+            <figcaption class="hero-frame-bar">
+              <p class="hero-frame-caption" id="hero-frame-caption">Cantilevered Concrete &amp; Limestone Pavilion · Twilight Study</p>
+              <div class="hero-view-switch" role="group" aria-label="Architectural view mode">
+                <button type="button" class="hero-view-btn" id="hero-view-photo" aria-pressed="true">Perspective</button>
+                <button type="button" class="hero-view-btn" id="hero-view-plan" aria-pressed="false">Section Drawing</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="hero-arch-strip" id="hero-arch-strip">
+          <a href="./engineering.html" class="hero-strip-blueprint">
+            <div class="hero-strip-thumb">
+              <img
+                src="./src/assets/images/hero_arch_elevation_1798321119281.jpg"
+                alt="Architectural cross-section CAD blueprint preview"
+                loading="eager"
+                referrerpolicy="no-referrer"
+              >
+            </div>
+            <div class="hero-strip-meta">
+              <span class="hero-strip-title" id="hero-strip-title">Architectural Section &amp; Engineering Scope</span>
+              <span class="hero-frame-scale">1:100</span>
+            </div>
+          </a>
+          <div class="hero-pillar" data-pillar="0">
+            <span class="hero-pillar-num">01</span>
+            <div>
+              <h3 class="hero-pillar-title">Architectural &amp; Spatial Design</h3>
+              <p class="hero-pillar-body">Concept massing, site orientation, daylight studies, and interior stonework.</p>
+            </div>
+          </div>
+          <div class="hero-pillar" data-pillar="1">
+            <span class="hero-pillar-num">02</span>
+            <div>
+              <h3 class="hero-pillar-title">Structural &amp; Blueprint Docs</h3>
+              <p class="hero-pillar-body">Section cuts, elevation sheets, slab grid coordination, and shop drawings.</p>
+            </div>
+          </div>
+          <div class="hero-pillar" data-pillar="2">
+            <span class="hero-pillar-num">03</span>
+            <div>
+              <h3 class="hero-pillar-title">Cost &amp; Climate Engineering</h3>
+              <p class="hero-pillar-body">Interactive GFA ratio, solar overhang, concrete volume, and budget estimators.</p>
+            </div>
+          </div>
         </div>
 
         <h2 class="eyebrow-dark values-eyebrow">MY VALUES</h2>
@@ -2470,7 +2935,8 @@
         { src: "https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/arch_vintage_ivy_facade_1794886921350.jpg", left: 5.069, top: 396, w: 11.2, ratio: "3/4", dur: "8.9s", delay: "-0.8s", alt: "Restored vintage 1920s brick and limestone residence framed by arched steel casements and climbing ivy" },
         { src: "https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/arch_bigsur_concrete_cantilever_1794886924389.jpg", left: 80.5, top: 438, w: 14.2, ratio: "4/3", dur: "7.7s", delay: "-3.4s", alt: "Board-formed concrete cliffside residence cantilevered above Big Sur ocean mist at twilight" },
         { src: "https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/arch_midcentury_postbeam_canyon_1794886922350.jpg", left: 12.083, top: 716, w: 17.917, ratio: "16/9", dur: "8.1s", delay: "-4.1s", alt: "Mid-century modern post-and-beam glass home overlooking misty Silver Lake canyon ridges" },
-        { src: "https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/arch_vintage_living_restoration_1794886919754.jpg", left: 70.208, top: 714, w: 17.708, ratio: "16/9", dur: "6.5s", delay: "-2.2s", alt: "Restored 1926 vintage living parlor featuring leaded glass bay windows, carved limestone hearth, and oak herringbone" }
+        { src: "https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/arch_vintage_living_restoration_1794886919754.jpg", left: 70.208, top: 714, w: 17.708, ratio: "16/9", dur: "6.5s", delay: "-2.2s", alt: "Restored 1926 vintage living parlor featuring leaded glass bay windows, carved limestone hearth, and oak herringbone" },
+        { src: "./src/assets/images/hero_arch_pavilion_1798321117609.jpg", left: 42, top: 520, w: 16, ratio: "4/3", dur: "7.2s", delay: "-1.5s", alt: "Contemporary cantilevered concrete and limestone pavilion reflected in a calm courtyard pool at dusk" }
       ],
       newsStrip: [
         {
@@ -2700,11 +3166,12 @@
         <p class="value-item"><strong>${v.lead}</strong> ${v.body}</p>
       `).join("");
 
-      // Render Section 2: Scattered Gallery
+      // Render Section 2: Architectural Contact Sheet Gallery
       const galleryItems = document.getElementById("gallery-items");
-      galleryItems.innerHTML = DATA.gallery.map(item => `
-        <div class="float-photo" style="--x:${item.left}%; --y:${item.top}px; --w:${item.w}%; aspect-ratio:${item.ratio}; --dur:${item.dur}; --delay:${item.delay};">
+      galleryItems.innerHTML = DATA.gallery.map((item, idx) => `
+        <div class="float-photo" style="--x:${item.left}%; --y:${item.top}px; --w:${item.w}%; --dur:${item.dur}; --delay:${item.delay};">
           <img src="${item.src}" alt="${item.alt}" loading="lazy" referrerpolicy="no-referrer">
+          <span class="float-plate-index" aria-hidden="true">${String(idx + 1).padStart(2, "0")}</span>
         </div>
       `).join("");
 
@@ -2940,13 +3407,69 @@
         if (!isHoveringList) snapToDefault();
       });
 
+      // Hero perspective / cross-section switcher
+      let heroViewMode = "photo";
+      const heroImgPhoto = document.getElementById("hero-img-photo");
+      const heroImgPlan = document.getElementById("hero-img-plan");
+      const heroViewPhotoBtn = document.getElementById("hero-view-photo");
+      const heroViewPlanBtn = document.getElementById("hero-view-plan");
+      const heroFrameCaption = document.getElementById("hero-frame-caption");
+
+      function setHeroView(mode) {
+        heroViewMode = mode === "plan" ? "plan" : "photo";
+        if (heroImgPhoto) heroImgPhoto.classList.toggle("is-active", heroViewMode === "photo");
+        if (heroImgPlan) heroImgPlan.classList.toggle("is-active", heroViewMode === "plan");
+        if (heroViewPhotoBtn) heroViewPhotoBtn.setAttribute("aria-pressed", String(heroViewMode === "photo"));
+        if (heroViewPlanBtn) heroViewPlanBtn.setAttribute("aria-pressed", String(heroViewMode === "plan"));
+        const i18n = window.DIWAN_I18N;
+        const lang = i18n ? i18n.getLang() : "en";
+        const d = i18n?.INDEX_DATA?.[lang];
+        if (heroFrameCaption && d) {
+          heroFrameCaption.textContent = heroViewMode === "plan" ? d.heroPlanCaption : d.heroPlateCaption;
+        }
+      }
+
+      if (heroViewPhotoBtn) heroViewPhotoBtn.addEventListener("click", () => setHeroView("photo"));
+      if (heroViewPlanBtn) heroViewPlanBtn.addEventListener("click", () => setHeroView("plan"));
+
       function applyIndexLang(lang) {
         const i18n = window.DIWAN_I18N;
         if (!i18n || !i18n.INDEX_DATA[lang]) return;
         const d = i18n.INDEX_DATA[lang];
 
+        const heroKicker = document.getElementById("hero-arch-kicker");
+        if (heroKicker && d.heroKicker) heroKicker.textContent = d.heroKicker;
+
         const heroH = document.querySelector(".hero-headline");
         if (heroH) heroH.innerHTML = d.heroHeadline;
+
+        const heroCtaPrimary = document.getElementById("hero-cta-primary");
+        if (heroCtaPrimary && d.heroCtaPrimary) heroCtaPrimary.textContent = d.heroCtaPrimary;
+
+        const heroCtaSecondaryText = document.getElementById("hero-cta-secondary-text");
+        if (heroCtaSecondaryText && d.heroCtaSecondary) heroCtaSecondaryText.textContent = d.heroCtaSecondary;
+
+        if (heroViewPhotoBtn && d.heroViewPhoto) heroViewPhotoBtn.textContent = d.heroViewPhoto;
+        if (heroViewPlanBtn && d.heroViewPlan) heroViewPlanBtn.textContent = d.heroViewPlan;
+        if (heroFrameCaption) {
+          heroFrameCaption.textContent = heroViewMode === "plan" ? (d.heroPlanCaption || "") : (d.heroPlateCaption || "");
+        }
+
+        const heroStripTitle = document.getElementById("hero-strip-title");
+        if (heroStripTitle && d.heroStripTitle) heroStripTitle.textContent = d.heroStripTitle;
+
+        if (Array.isArray(d.heroPillars)) {
+          document.querySelectorAll("#hero-arch-strip .hero-pillar").forEach((el, i) => {
+            const p = d.heroPillars[i];
+            if (!p) return;
+            const numEl = el.querySelector(".hero-pillar-num");
+            const tEl = el.querySelector(".hero-pillar-title");
+            const bEl = el.querySelector(".hero-pillar-body");
+            if (numEl) numEl.textContent = p.num;
+            if (tEl) tEl.textContent = p.title;
+            if (bEl) bEl.textContent = p.body;
+          });
+        }
 
         const valuesEye = document.querySelector(".values-eyebrow");
         if (valuesEye) valuesEye.textContent = d.valuesEyebrow;

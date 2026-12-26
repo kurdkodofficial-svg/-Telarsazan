@@ -206,8 +206,22 @@
 
   const INDEX_DATA = {
     en: {
+      heroKicker: "Telarsazan · Architecture & Building Engineering",
       heroHeadline:
         'I’m Lanya Kareem, an Interior Architect based between Erbil and Dubai, shaping residences, hospitality rooms, and cultural spaces. I compose rooms with raw stone, timber, and daylight so architecture ages with quiet permanence.',
+      heroCtaPrimary: "Explore Projects",
+      heroCtaSecondary: "Engineering Tools",
+      heroViewPhoto: "Perspective",
+      heroViewPlan: "Section Drawing",
+      heroPlateCaption: "Cantilevered Concrete & Limestone Pavilion · Twilight Study",
+      heroPlanCaption: "Orthographic Cross-Section · Column Grid & Slab Axes (1:100)",
+      heroStripTitle: "Architectural Section & Engineering Scope",
+      heroStripAction: "Open Calculators",
+      heroPillars: [
+        { num: "01", title: "Architectural & Spatial Design", body: "Concept massing, site orientation, daylight studies, and interior stonework." },
+        { num: "02", title: "Structural & Blueprint Docs", body: "Section cuts, elevation sheets, slab grid coordination, and shop drawings." },
+        { num: "03", title: "Cost & Climate Engineering", body: "Interactive GFA ratio, solar overhang, concrete volume, and budget estimators." },
+      ],
       valuesEyebrow: "MY VALUES",
       values: [
         {
@@ -304,8 +318,22 @@
       ],
     },
     ku: {
+      heroKicker: "تەلارسازان · تەلارسازی و ئەندازیاری بیناسازی",
       heroHeadline:
         "من لانیا کەریمم، تەلارسازی ناوەوە لە نێوان هەولێر و دوبەی. خانوو و هۆتێل و فەزای کولتووری بە بەردی سروشتی و دار و ڕووناکیی ڕۆژ دیزاین دەکەم بۆ ئەوەی تەلارسازی بە ئارامییەکی بەردەوامەوە بمێنێتەوە.",
+      heroCtaPrimary: "بینینی پڕۆژەکان",
+      heroCtaSecondary: "ئامرازەکانی ئەندازیاری",
+      heroViewPhoto: "دیمەنی ٣ ڕەهەندی",
+      heroViewPlan: "بڕگە و نەخشە",
+      heroPlateCaption: "ڤێلای کۆنکریت و بەردی کلسی · لێکۆڵینەوەی ڕووناکی و سێبەر",
+      heroPlanCaption: "بڕگەی ئەندازیاری و ستوونەکان · پێوەری ١:١٠٠",
+      heroStripTitle: "بڕگەی تەلارسازی و بوارەکانی ئەندازیاری",
+      heroStripAction: "کردنەوەی حیسابات",
+      heroPillars: [
+        { num: "01", title: "دیزاینی تەلارسازی و فەزا", body: "دیراسەی بارستە و ئاراستەی زەوی، ڕووناکیی سروشتی و هەڵبژاردنی بەرد و دار." },
+        { num: "02", title: "نەخشە و وردەکاریی بیناسازی", body: "بڕگە و ڕووتەختەکان، تۆڕی ستوونەکان و نەخشەی جێبەجێکردن بۆ شوێنی کار." },
+        { num: "03", title: "ئامرازی تێچوو و کەشوهەوا", body: "ژمێریاری تێچوو، ڕێژەی بنیاتنان، گۆشەی خۆر و بڕی کۆنکریت و شیش." },
+      ],
       valuesEyebrow: "بەهاکانم",
       values: [
         {
@@ -387,8 +415,22 @@
       ],
     },
     ar: {
+      heroKicker: "تيلارسازان · العمارة والهندسة الإنشائية",
       heroHeadline:
         "أنا لانيا كريم، معمارية داخلية أعمل بين أربيل ودبي، أصمم المساكن ومساحات الضيافة والفراغات الثقافية. أؤلف الغرف من الحجر الخام والخشب وضوء النهار لتشيخ العمارة بثباتٍ هادئ.",
+      heroCtaPrimary: "استعراض المشاريع",
+      heroCtaSecondary: "الأدوات الهندسية",
+      heroViewPhoto: "منظور معماري",
+      heroViewPlan: "مقطع هندسي",
+      heroPlateCaption: "جناح خرساني وحجري كابولي · دراسة الإضاءة والظل",
+      heroPlanCaption: "مقطع إنشائي معماري · محاور الأعمدة والبلاطات (1:100)",
+      heroStripTitle: "المقطع المعماري ونطاق العمل الهندسي",
+      heroStripAction: "فتح الحاسبات",
+      heroPillars: [
+        { num: "01", title: "التصميم المعماري والفراغي", body: "دراسة الكتل وتوجيه الموقع والإضاءة الطبيعية وتنسيق الحجر والخشب." },
+        { num: "02", title: "المخططات والرسومات التنفيذية", body: "المقاطع والواجهات وشبكات الأعمدة ومخططات التنفيذ الدقيقة." },
+        { num: "03", title: "حسابات التكلفة والمناخ", body: "أدوات تفاعلية لنسبة البناء وزاوية الشمس وكميات الخرسانة والتكلفة." },
+      ],
       valuesEyebrow: "قيمي",
       values: [
         {

@@ -116,8 +116,27 @@ html[dir="rtl"] select {
 html[dir="rtl"] .hero-headline {
   font-family: 'Vazirmatn', 'IBM Plex Sans Arabic', sans-serif !important;
   font-weight: 500 !important;
-  line-height: 1.48 !important;
+  line-height: 1.52 !important;
   text-align: right;
+}
+
+html[dir="rtl"] .hero-arch-kicker,
+html[dir="rtl"] .hero-frame-caption,
+html[dir="rtl"] .hero-pillar-title,
+html[dir="rtl"] .hero-pillar-body,
+html[dir="rtl"] .hero-strip-title {
+  text-align: right;
+}
+
+html[dir="rtl"] .hero-pillar-num,
+html[dir="rtl"] .hero-frame-scale {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .hero-arch-link span[aria-hidden="true"] {
+  display: inline-block;
+  transform: scaleX(-1);
 }
 
 html[dir="rtl"] .gallery-headline {
@@ -669,4 +688,798 @@ html[dir="rtl"] .site-live-brand {
   background: #FFFFFF;
   border: 1px solid #DADADA;
 }
+
+/* ============================================================
+   ARCHITECTURAL MONOGRAPH DESIGN SYSTEM
+   Orthogonal 0px geometry, warm travertine & basalt palette,
+   exposed structural drafting hairlines, brushed bronze accent.
+   ============================================================ */
+:root {
+  --arch-basalt: #0C0C0B;
+  --arch-obsidian: #131311;
+  --arch-slate: #1A1A17;
+  --arch-travertine: #F2F0EB;
+  --arch-limestone: #EAE6DE;
+  --arch-mortar-dark: rgba(242, 240, 235, 0.14);
+  --arch-mortar-strong: rgba(242, 240, 235, 0.28);
+  --arch-mortar-light: rgba(20, 20, 18, 0.15);
+  --arch-ink-dark: #141412;
+  --arch-ink-muted: #55514A;
+  --arch-paper: #F2F0EB;
+  --arch-paper-muted: #ACA79E;
+  --arch-brass: #C2A678;
+  --arch-brass-ink: #6D5636;
+}
+
+/* Global canvas & sharp architectural discipline */
+html,
+body {
+  background-color: var(--arch-basalt);
+}
+
+/* Sharp orthogonal header & navigation controls */
+.site-header {
+  background-color: rgba(12, 12, 11, 0.92);
+  border-bottom: 1px solid var(--arch-mortar-dark);
+  padding: 12px var(--page-gutter);
+}
+
+.site-live-brand {
+  border-radius: 0;
+  background-color: var(--arch-obsidian);
+  border: 1px solid var(--arch-mortar-dark);
+  box-shadow: none;
+  height: 44px;
+}
+
+.site-live-logo {
+  border-radius: 0;
+}
+
+.lang-switcher {
+  border-radius: 0;
+  background-color: var(--arch-obsidian);
+  border: 1px solid var(--arch-mortar-dark);
+  box-shadow: none;
+  height: 44px;
+  padding: 3px;
+}
+
+.lang-btn {
+  border-radius: 0;
+  height: 36px;
+  color: var(--arch-paper-muted);
+}
+
+.lang-btn[aria-pressed="true"] {
+  background-color: var(--arch-paper);
+  color: var(--arch-ink-dark);
+}
+
+.nav-menu-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  background-color: var(--arch-obsidian);
+  border: 1px solid var(--arch-mortar-dark);
+  box-shadow: none;
+}
+
+.nav-menu-btn:hover {
+  background-color: var(--arch-slate);
+  border-color: var(--arch-brass);
+}
+
+.nav-about-btn {
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 0;
+  background-color: var(--arch-paper);
+  color: var(--arch-ink-dark);
+  border: 1px solid var(--arch-paper);
+  box-shadow: none;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.nav-about-btn:hover {
+  background-color: var(--arch-brass);
+  border-color: var(--arch-brass);
+  color: var(--arch-basalt);
+}
+
+.site-back-link {
+  border-radius: 0;
+  background-color: var(--arch-obsidian);
+  border: 1px solid var(--arch-mortar-dark);
+  color: var(--arch-paper);
+  box-shadow: none;
+}
+
+.site-back-link:hover {
+  border-color: var(--arch-brass);
+  color: var(--arch-brass);
+}
+
+/* Sharp architectural navigation dialog */
+.nav-dialog {
+  border-radius: 0;
+  background: var(--arch-obsidian);
+  border: 1px solid var(--arch-mortar-strong);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
+  padding: 28px;
+}
+
+.nav-dialog-head {
+  border-bottom: 1px solid var(--arch-mortar-dark);
+  margin-bottom: 12px;
+}
+
+.nav-dialog-close {
+  border-radius: 0;
+  border: 1px solid var(--arch-mortar-dark);
+  background: var(--arch-slate);
+}
+
+.nav-dialog-close:hover {
+  border-color: var(--arch-brass);
+  background: var(--arch-slate);
+}
+
+.nav-dialog-item {
+  border-bottom: 1px solid var(--arch-mortar-dark);
+}
+
+.nav-dialog-item:last-child {
+  border-bottom: none;
+}
+
+.nav-dialog-num {
+  color: var(--arch-brass);
+}
+
+.nav-dialog-cta {
+  border-radius: 0;
+  background: var(--arch-paper);
+  color: var(--arch-ink-dark);
+  font-weight: 600;
+  height: 44px;
+  padding: 0 22px;
+}
+
+.nav-dialog-cta:hover {
+  background: var(--arch-brass);
+  color: var(--arch-basalt);
+}
+
+/* Section 1: Architectural Hero Refinement */
+.sec-hero {
+  background-color: var(--arch-basalt);
+  background-image:
+    linear-gradient(to right, rgba(242, 240, 235, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 240, 235, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  border-bottom: 1px solid var(--arch-mortar-dark);
+}
+
+.hero-axis-rule {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--arch-mortar-dark);
+  border-bottom: 1px solid var(--arch-mortar-dark);
+  margin-bottom: 24px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--arch-paper-muted);
+  direction: ltr;
+}
+
+.hero-axis-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-right: 1px solid var(--arch-mortar-dark);
+}
+
+.hero-axis-cell:last-child {
+  border-right: none;
+}
+
+.hero-axis-mark {
+  color: var(--arch-brass);
+  font-weight: 600;
+}
+
+.hero-arch-kicker {
+  color: var(--arch-brass);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--arch-mortar-dark);
+}
+
+.hero-arch-btn {
+  background-color: var(--arch-paper);
+  color: var(--arch-ink-dark);
+  border: 1px solid var(--arch-paper);
+}
+
+.hero-arch-btn:hover {
+  background-color: var(--arch-brass);
+  border-color: var(--arch-brass);
+  color: var(--arch-basalt);
+}
+
+.hero-arch-link {
+  border-bottom-color: var(--arch-brass);
+  color: var(--arch-paper);
+}
+
+.hero-frame {
+  border-color: var(--arch-mortar-strong);
+  background: var(--arch-obsidian);
+}
+
+.hero-frame-crosshair::before,
+.hero-frame-crosshair::after {
+  background: var(--arch-brass);
+}
+
+.hero-view-switch {
+  border-color: var(--arch-mortar-strong);
+  background: var(--arch-basalt);
+}
+
+.hero-view-btn[aria-pressed="true"] {
+  background: var(--arch-brass);
+  color: var(--arch-basalt);
+}
+
+.hero-arch-strip {
+  border-top-color: var(--arch-mortar-strong);
+  border-bottom-color: var(--arch-mortar-dark);
+  background: var(--arch-obsidian);
+}
+
+.hero-pillar-num {
+  color: var(--arch-brass);
+}
+
+.eyebrow-dark {
+  color: var(--arch-brass);
+  padding-top: 28px;
+  border-top: 1px solid var(--arch-mortar-dark);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--arch-mortar-dark);
+  border-bottom: 1px solid var(--arch-mortar-dark);
+  margin-top: 20px;
+}
+
+.value-item {
+  max-width: none;
+  padding: 24px 20px;
+  border-inline-end: 1px solid var(--arch-mortar-dark);
+  color: var(--arch-paper-muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.value-item:last-child {
+  border-inline-end: none;
+}
+
+.value-item strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--arch-paper);
+  font-size: 15px;
+}
+
+@media (max-width: 1120px) {
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .value-item:nth-child(2n) {
+    border-inline-end: none;
+  }
+  .value-item:nth-child(-n+2) {
+    border-bottom: 1px solid var(--arch-mortar-dark);
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-axis-rule {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-axis-cell:nth-child(2n) {
+    border-right: none;
+  }
+  .hero-axis-cell:nth-child(-n+2) {
+    border-bottom: 1px solid var(--arch-mortar-dark);
+  }
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+  .value-item {
+    border-inline-end: none;
+    border-bottom: 1px solid var(--arch-mortar-dark);
+  }
+  .value-item:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Section 2: Transform scattered wobbling collage into an Architectural Contact Sheet */
+.sec-gallery {
+  background-color: var(--arch-basalt);
+  background-image:
+    linear-gradient(to right, rgba(242, 240, 235, 0.03) 1px, transparent 1px);
+  background-size: 25% 100%;
+  padding: 64px var(--page-gutter) 56px;
+  border-bottom: 1px solid var(--arch-mortar-dark);
+}
+
+.gallery-stage {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.gallery-headline-wrap {
+  position: static;
+  justify-content: flex-start;
+  border-top: 1px solid var(--arch-mortar-strong);
+  border-bottom: 1px solid var(--arch-mortar-dark);
+  padding: 28px 0;
+  pointer-events: auto;
+}
+
+.gallery-headline {
+  text-align: start;
+  color: var(--arch-paper);
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.08;
+}
+
+.gallery-masonry-mobile {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--arch-mortar-dark);
+  border: 1px solid var(--arch-mortar-dark);
+}
+
+body:not(.thumb-mode) .float-photo {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  animation: none;
+  transform: none;
+  background: var(--arch-obsidian);
+  overflow: hidden;
+}
+
+body:not(.thumb-mode) .float-photo:nth-child(odd),
+body:not(.thumb-mode) .float-photo:nth-child(even) {
+  transform: none;
+}
+
+body:not(.thumb-mode) .float-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.03) saturate(0.92);
+}
+
+body:not(.thumb-mode) .float-photo:hover img {
+  transform: scale(1.04);
+  filter: contrast(1.05) saturate(1);
+}
+
+.float-plate-index {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  padding: 6px 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--arch-paper);
+  background: rgba(12, 12, 11, 0.82);
+  border-top: 1px solid var(--arch-mortar-strong);
+  border-inline-end: 1px solid var(--arch-mortar-strong);
+  direction: ltr;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (max-width: 1024px) {
+  .gallery-masonry-mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .sec-gallery {
+    padding: 48px var(--page-gutter) 40px;
+  }
+  .gallery-masonry-mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Section 3: Architectural Research & Detail Ledger */
+.sec-strip {
+  background-color: var(--arch-obsidian);
+  padding: 0 var(--page-gutter) 56px;
+}
+
+.strip-grid {
+  border-top: none;
+  border-bottom: 1px solid var(--arch-mortar-strong);
+  padding: 0;
+  gap: 0;
+}
+
+.strip-item {
+  padding: 24px 20px;
+  border-inline-end: 1px solid var(--arch-mortar-dark);
+  transition: background-color 180ms ease;
+}
+
+.strip-item:last-child {
+  border-inline-end: none;
+}
+
+.strip-item:hover {
+  background: rgba(242, 240, 235, 0.04);
+}
+
+.strip-thumb {
+  border: 1px solid var(--arch-mortar-dark);
+}
+
+.strip-title {
+  color: var(--arch-paper);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+@media (max-width: 1199px) {
+  .strip-item {
+    border-inline-end: none;
+    border-bottom: 1px solid var(--arch-mortar-dark);
+  }
+  .strip-item:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Section 4: Warm Travertine Stone Paper — Architectural Process Timeline */
+.sec-cells {
+  background-color: var(--arch-travertine);
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 18, 0.04) 1px, transparent 1px);
+  background-size: 25% 100%;
+  color: var(--arch-ink-dark);
+  padding: 80px var(--page-gutter);
+  border-bottom: 1px solid var(--arch-mortar-light);
+}
+
+.cells-title {
+  color: var(--arch-ink-dark);
+  font-weight: 400;
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.08;
+  max-width: 680px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--arch-mortar-light);
+}
+
+.timeline-media {
+  border: 1px solid var(--arch-mortar-light);
+  background: var(--arch-limestone);
+}
+
+.timeline-rule {
+  height: 2px;
+  background: var(--arch-mortar-light);
+}
+
+.timeline-col.is-active .timeline-rule {
+  background: var(--arch-brass-ink);
+}
+
+.timeline-label {
+  color: var(--arch-ink-muted);
+  font-size: 22px;
+}
+
+.timeline-col.is-active .timeline-label {
+  color: var(--arch-ink-dark);
+  font-weight: 500;
+}
+
+.timeline-detail-anchor {
+  border-top: 1px solid var(--arch-mortar-light);
+  padding-top: 24px;
+}
+
+.timeline-detail-heading {
+  color: var(--arch-ink-dark);
+}
+
+.timeline-detail-body {
+  color: var(--arch-ink-muted);
+}
+
+/* Section 5: Architectural Case Studies Monograph Grid (Warm Travertine) */
+.sec-bento {
+  background-color: var(--arch-travertine);
+  color: var(--arch-ink-dark);
+  padding: 72px var(--page-gutter) 84px;
+  border-bottom: 1px solid var(--arch-mortar-light);
+}
+
+.bento-grid {
+  border-top: 1px solid var(--arch-mortar-light);
+  border-bottom: 1px solid var(--arch-mortar-light);
+  column-gap: 0;
+  row-gap: 0;
+}
+
+.bento-card {
+  padding: 24px;
+  border-inline-end: 1px solid var(--arch-mortar-light);
+  border-bottom: 1px solid var(--arch-mortar-light);
+  transition: background-color 180ms ease;
+}
+
+.bento-card:hover {
+  background-color: rgba(20, 20, 18, 0.03);
+}
+
+.bento-card:nth-child(3),
+.bento-card:nth-child(5) {
+  border-inline-end: none;
+}
+
+.bento-card-lead {
+  border-bottom: none;
+}
+
+.bento-card:nth-child(4),
+.bento-card:nth-child(5) {
+  border-bottom: none;
+}
+
+.bento-img-wrap {
+  border: 1px solid var(--arch-mortar-light);
+  background: var(--arch-limestone);
+}
+
+.bento-eyebrow {
+  color: var(--arch-brass-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.bento-title {
+  color: var(--arch-ink-dark);
+}
+
+.bento-dek {
+  color: var(--arch-ink-muted);
+}
+
+@media (max-width: 960px) {
+  .bento-card {
+    border-inline-end: none;
+    border-bottom: 1px solid var(--arch-mortar-light);
+  }
+  .bento-card:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Section 6: Material Archive Plate (Limestone Band) */
+.sec-office {
+  background-color: var(--arch-limestone);
+  color: var(--arch-ink-dark);
+  padding-top: 84px;
+  padding-bottom: 84px;
+  border-bottom: 1px solid var(--arch-mortar-light);
+}
+
+.culture-statement {
+  color: var(--arch-ink-dark);
+  font-size: clamp(28px, 3.6vw, 50px);
+  line-height: 1.15;
+  max-width: 920px;
+}
+
+.culture-marquee-viewport {
+  margin-top: 72px;
+  border-top: 1px solid var(--arch-mortar-light);
+  border-bottom: 1px solid var(--arch-mortar-light);
+  padding: 24px 0;
+  height: 416px;
+}
+
+.culture-item {
+  border: 1px solid var(--arch-mortar-light);
+  background: var(--arch-travertine);
+}
+
+/* Section 7: Selected Commissions Architectural Index (Deep Basalt) */
+.sec-selected {
+  background-color: var(--arch-basalt);
+  color: var(--arch-paper);
+  padding: 72px var(--page-gutter) 84px;
+  border-bottom: 1px solid var(--arch-mortar-dark);
+}
+
+.selected-label {
+  color: var(--arch-brass);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.selected-statement {
+  color: var(--arch-paper);
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1.24;
+  text-indent: 0;
+}
+
+.folio-row {
+  border-top: 1px solid var(--arch-mortar-dark);
+  padding: 0 8px;
+}
+
+.folio-row:last-child {
+  border-bottom: 1px solid var(--arch-mortar-dark);
+}
+
+.folio-row:hover,
+.folio-row.is-active {
+  background: rgba(194, 166, 120, 0.09);
+}
+
+.folio-name {
+  color: var(--arch-paper);
+  font-size: clamp(40px, 5vw, 68px);
+}
+
+.folio-mid-note {
+  color: var(--arch-brass);
+  font-size: 15px;
+}
+
+.folio-tag {
+  color: var(--arch-paper-muted);
+  font-size: 15px;
+}
+
+.preview-card {
+  border: 1px solid var(--arch-mortar-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.preview-pill {
+  border-radius: 0;
+  width: auto;
+  height: 24px;
+  padding: 0 14px;
+  border: 1px solid var(--arch-brass);
+  color: var(--arch-paper);
+  background: rgba(12, 12, 11, 0.72);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Sharp Architectural Footer */
+.sec-footer {
+  background-color: var(--arch-basalt);
+  border-top: 1px solid var(--arch-mortar-strong);
+}
+
+.footer-col-heading,
+.footer-newsletter-heading {
+  color: var(--arch-brass);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+}
+
+.footer-col-link:hover,
+.footer-col-link:focus-visible {
+  color: var(--arch-brass);
+}
+
+.footer-pill-field {
+  border-radius: 0;
+  background-color: var(--arch-obsidian);
+  border: 1px solid var(--arch-mortar-strong);
+  height: 50px;
+  padding: 0;
+}
+
+.footer-input {
+  border-radius: 0;
+  color: var(--arch-paper);
+  text-align: start;
+  padding: 0 56px 0 18px;
+}
+
+html[dir="rtl"] .footer-input {
+  padding: 0 18px 0 56px;
+}
+
+.footer-input::placeholder {
+  color: var(--arch-paper-muted);
+}
+
+.footer-submit {
+  border-radius: 0;
+  color: var(--arch-paper);
+  border-inline-start: 1px solid var(--arch-mortar-dark);
+  right: 0;
+  height: 100%;
+  width: 48px;
+}
+
+html[dir="rtl"] .footer-submit {
+  right: auto;
+  left: 0;
+}
+
+.footer-submit:hover {
+  background-color: var(--arch-brass);
+  color: var(--arch-basalt);
+}
+
+.footer-social-btn {
+  border-radius: 0;
+  border: 1px solid var(--arch-mortar-dark);
+  margin: 0;
+}
+
+.footer-social-btn:hover {
+  border-color: var(--arch-brass);
+  color: var(--arch-brass);
+  opacity: 1;
+}
+
+.footer-brand-stage {
+  border-top: 1px solid var(--arch-mortar-dark);
+  padding-top: 32px;
+  margin-top: 40px;
+}
+
+.footer-wordmark {
+  color: var(--arch-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-frame-img,
+  .hero-arch-btn,
+  .strip-item,
+  .bento-card {
+    transition: none !important;
+  }
+}
+
 
