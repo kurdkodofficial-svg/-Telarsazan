@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Tools — Diwan Atelier Architecture &amp; Building Engineering</title>
+  <meta name="description" content="Practical building engineering calculators for architects and clients: construction cost estimator, plot ratio and GFA program, solar shading geometry, and unit/concrete volume converter.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./i18n.css">
+  <link rel="stylesheet" href="./engineering.css">
+  <script src="./i18n.js"></script>
+  <script type="module" src="./firebase-client.js"></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="site-nav-actions">
+        <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-menu-dialog" aria-label="Open navigation menu">
+          <span class="nav-menu-bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+        <a href="./index.html" class="nav-about-btn">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-dialog-backdrop" id="nav-dialog-backdrop" hidden>
+    <div class="nav-dialog" id="nav-menu-dialog" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div class="nav-dialog-head">
+        <button type="button" class="nav-dialog-close" id="nav-dialog-close" aria-label="Close navigation menu">×</button>
+      </div>
+      <nav aria-label="Primary pages">
+        <ul class="nav-dialog-list">
+          <li class="nav-dialog-item"><a href="./index.html" class="nav-dialog-link"><span class="nav-dialog-link-main"><span class="nav-dialog-num">01.</span><span class="nav-dialog-label">Home</span></span></a></li>
+          <li class="nav-dialog-item"><a href="./work.html" class="nav-dialog-link"><span class="nav-dialog-link-main"><span class="nav-dialog-num">02.</span><span class="nav-dialog-label">Work &amp; Commissions</span></span></a></li>
+          <li class="nav-dialog-item"><a href="./materials.html" class="nav-dialog-link"><span class="nav-dialog-link-main"><span class="nav-dialog-num">03.</span><span class="nav-dialog-label">Material Library</span></span></a></li>
+          <li class="nav-dialog-item"><a href="./practice.html" class="nav-dialog-link"><span class="nav-dialog-link-main"><span class="nav-dialog-num">04.</span><span class="nav-dialog-label">Practice &amp; Process</span></span></a></li>
+          <li class="nav-dialog-item"><a href="./about.html" class="nav-dialog-link"><span class="nav-dialog-link-main"><span class="nav-dialog-num">05.</span><span class="nav-dialog-label">About</span></span></a></li>
+          <li class="nav-dialog-item"><a href="./inquiries.html" class="nav-dialog-link"><span class="nav-dialog-link-main"><span class="nav-dialog-num">06.</span><span class="nav-dialog-label">Inquiries</span></span></a></li>
+        </ul>
+      </nav>
+      <div class="nav-dialog-foot">
+        <a href="./inquiries.html" class="nav-dialog-cta"><span>Book Consultation</span><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="eng-hero">
+    <div class="eng-hero-inner">
+      <p class="eng-kicker" data-t="kicker">Building Engineering Workbench</p>
+      <h1 class="eng-title" data-t="title">Technical Planning Tools</h1>
+      <p class="eng-subtitle" data-t="subtitle">Preliminary calculators for architects, structural engineers, and clients—estimating construction budgets, zoning ratios, passive solar shading, site unit conversions, and concrete quantities before schematic design begins.</p>
+    </div>
+  </section>
+
+  <nav class="eng-nav-band" aria-label="Engineering tools">
+    <div class="eng-nav-inner" role="tablist">
+      <button type="button" class="eng-tab-btn" role="tab" data-eng-tab="cost" aria-selected="true" data-t="tabCost">01. Cost Estimator</button>
+      <button type="button" class="eng-tab-btn" role="tab" data-eng-tab="gfa" aria-selected="false" data-t="tabGfa">02. Plot Ratio &amp; GFA</button>
+      <button type="button" class="eng-tab-btn" role="tab" data-eng-tab="solar" aria-selected="false" data-t="tabSolar">03. Solar &amp; Climate</button>
+      <button type="button" class="eng-tab-btn" role="tab" data-eng-tab="units" aria-selected="false" data-t="tabUnits">04. Units &amp; Concrete</button>
+    </div>
+  </nav>
+
+  <main class="eng-main">
+    <!-- TOOL 1: CONSTRUCTION COST & SCOPE ESTIMATOR -->
+    <section class="eng-section" id="sec-cost" role="tabpanel">
+      <div class="eng-sec-head">
+        <div>
+          <span class="eng-sec-num">01</span>
+          <h2 class="eng-sec-title" data-t="costTitle">Construction Cost &amp; Fee Estimator</h2>
+          <p class="eng-sec-lead" data-t="costLead">Preliminary order-of-magnitude budget and multidisciplinary design fee breakdown calibrated by building typology, specification grade, and region.</p>
+        </div>
+        <div class="eng-seg" role="group" aria-label="Area unit">
+          <button type="button" class="eng-seg-btn" id="unit-sqm" aria-pressed="true">m²</button>
+          <button type="button" class="eng-seg-btn" id="unit-sqft" aria-pressed="false">ft²</button>
+        </div>
+      </div>
+
+      <div class="eng-grid">
+        <div class="eng-controls">
+          <div class="eng-field-row">
+            <div class="eng-field">
+              <label for="c-type" class="eng-label" data-t="lblTypology">Building Typology</label>
+              <select id="c-type" class="eng-select">
+                <option value="villa" data-t="optVilla">Private Residence / Villa</option>
+                <option value="multi" data-t="optMulti">Multi-Story Residential</option>
+                <option value="commercial" data-t="optCommercial">Commercial / Office</option>
+                <option value="hospitality" data-t="optHospitality">Hospitality / Boutique Hotel</option>
+                <option value="heritage" data-t="optHeritage">Heritage Restoration</option>
+              </select>
+            </div>
+            <div class="eng-field">
+              <label for="c-region" class="eng-label" data-t="lblRegion">Region Cost Index</label>
+              <select id="c-region" class="eng-select">
+                <option value="krd" data-t="optKrd">Kurdistan / Iraq</option>
+                <option value="gulf" data-t="optGulf">Gulf / UAE</option>
+                <option value="intl" data-t="optIntl">Europe / International</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="eng-field">
+            <label for="c-area" class="eng-label">
+              <span data-t="lblFloorArea">Total Built-Up Area</span>
+              <span class="eng-label-val" id="c-area-readout">450 m²</span>
+            </label>
+            <input type="range" id="c-area" class="eng-range" min="100" max="5000" step="25" value="450">
+            <input type="number" id="c-area-num" class="eng-input" min="20" max="100000" step="10" value="450" aria-label="Built-up area numeric input">
+          </div>
+
+          <div class="eng-field-row">
+            <div class="eng-field">
+              <label for="c-floors" class="eng-label" data-t="lblFloors">Floors Above Ground</label>
+              <select id="c-floors" class="eng-select">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="6">5 – 8</option>
+                <option value="12">9 – 15</option>
+              </select>
+            </div>
+            <div class="eng-field">
+              <label for="c-tier" class="eng-label" data-t="lblTier">Specification Tier</label>
+              <select id="c-tier" class="eng-select">
+                <option value="shell" data-t="optShell">Core &amp; Shell (Structure)</option>
+                <option value="standard" selected data-t="optStandard">Architectural Standard</option>
+                <option value="luxury" data-t="optLuxury">Bespoke Luxury</option>
+                <option value="museum" data-t="optMuseum">Museum / Flagship Grade</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="eng-check-row">
+            <span data-t="lblBasement">Include Underground Basement / Parking Level (+22% Structural Cost)</span>
+            <input type="checkbox" id="c-basement">
+          </label>
+        </div>
+
+        <div class="eng-output">
+          <div class="eng-result-hero">
+            <p class="eng-result-kicker" data-t="resEstRange">Estimated Total Construction Budget</p>
+            <p class="eng-result-big" id="c-out-range">$0 – $0</p>
+            <p class="eng-result-sub" id="c-out-unit">$0 / m² · USD</p>
+          </div>
+
+          <div class="eng-stat-grid">
+            <div>
+              <span class="eng-stat-label" data-t="resDesignFee">Full Engineering &amp; Design Fee</span>
+              <span class="eng-stat-val" id="c-out-fee">$0</span>
+            </div>
+            <div>
+              <span class="eng-stat-label" data-t="resTimeline">Estimated Delivery Timeline</span>
+              <span class="eng-stat-val" id="c-out-time">0 mos</span>
+            </div>
+          </div>
+
+          <div class="eng-bar-wrap">
+            <div class="eng-bar-label">
+              <span data-t="resFeeSplit">Discipline Allocation (Structure · MEP · Supervision)</span>
+              <span id="c-out-pct">100%</span>
+            </div>
+            <div class="eng-bar">
+              <div class="eng-bar-seg-1" id="c-bar-arch" style="width:48%"></div>
+              <div class="eng-bar-seg-2" id="c-bar-mep" style="width:30%"></div>
+              <div class="eng-bar-seg-3" id="c-bar-sup" style="width:22%"></div>
+            </div>
+            <div class="eng-bar-legend">
+              <span><i class="eng-dot" style="background:#111111"></i><span data-t="legArch">Architecture &amp; Structure</span> (48%)</span>
+              <span><i class="eng-dot" style="background:#6A6A6A"></i><span data-t="legMep">MEP / HVAC / Electrical</span> (30%)</span>
+              <span><i class="eng-dot" style="background:#B8B8B0"></i><span data-t="legSup">Site Supervision</span> (22%)</span>
+            </div>
+          </div>
+
+          <ul class="eng-list" id="c-out-breakdown"></ul>
+
+          <p class="eng-note" data-t="costDisclaimer">Preliminary benchmark for early feasibility planning only. Final tender pricing depends on soil investigation, structural loads, import tariffs, and BOQ engineering drawings.</p>
+
+          <div class="eng-actions">
+            <a href="./inquiries.html" class="eng-btn-primary" id="c-send-inquiry" data-t="btnSendBrief">Send Estimate to Inquiry Brief →</a>
+            <button type="button" class="eng-btn-ghost" id="btn-print-report" data-t="btnPrint">Print Summary (PDF)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 2: PLOT RATIO, GFA & SPATIAL PROGRAM -->
+    <section class="eng-section" id="sec-gfa" role="tabpanel" hidden>
+      <div class="eng-sec-head">
+        <div>
+          <span class="eng-sec-num">02</span>
+          <h2 class="eng-sec-title" data-t="gfaTitle">Plot Ratio, GFA &amp; Site Massing</h2>
+          <p class="eng-sec-lead" data-t="gfaLead">Verify zoning envelope, ground coverage, courtyard balance, net usable space, and baseline parking requirements.</p>
+        </div>
+      </div>
+
+      <div class="eng-grid">
+        <div class="eng-controls">
+          <div class="eng-field">
+            <label for="g-plot" class="eng-label">
+              <span data-t="lblPlotArea">Total Land / Plot Area (m²)</span>
+              <span class="eng-label-val" id="g-plot-readout">600 m²</span>
+            </label>
+            <input type="range" id="g-plot" class="eng-range" min="150" max="10000" step="50" value="600">
+            <input type="number" id="g-plot-num" class="eng-input" min="50" max="200000" step="10" value="600">
+          </div>
+
+          <div class="eng-field-row">
+            <div class="eng-field">
+              <label for="g-cov" class="eng-label">
+                <span data-t="lblCoverage">Ground Coverage (%)</span>
+                <span class="eng-label-val" id="g-cov-readout">55%</span>
+              </label>
+              <input type="range" id="g-cov" class="eng-range" min="20" max="85" step="5" value="55">
+            </div>
+            <div class="eng-field">
+              <label for="g-floors" class="eng-label">
+                <span data-t="lblFloors">Floors</span>
+                <span class="eng-label-val" id="g-floors-readout">3</span>
+              </label>
+              <input type="range" id="g-floors" class="eng-range" min="1" max="15" step="1" value="3">
+            </div>
+          </div>
+
+          <div class="eng-field-row">
+            <div class="eng-field">
+              <label for="g-eff" class="eng-label">
+                <span data-t="lblEfficiency">Net Efficiency Ratio (%)</span>
+                <span class="eng-label-val" id="g-eff-readout">82%</span>
+              </label>
+              <input type="range" id="g-eff" class="eng-range" min="68" max="92" step="1" value="82">
+            </div>
+            <div class="eng-field">
+              <label for="g-use" class="eng-label" data-t="lblUse">Primary Occupancy</label>
+              <select id="g-use" class="eng-select">
+                <option value="res" data-t="optVilla">Residential</option>
+                <option value="off" data-t="optCommercial">Office / Commercial</option>
+                <option value="hot" data-t="optHospitality">Hospitality</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="eng-output">
+          <div class="eng-diagram-box">
+            <div class="eng-diagram-title">
+              <span data-t="diagMassing">Proportional Site Section &amp; Massing</span>
+              <span id="g-far-badge">FAR 1.65</span>
+            </div>
+            <svg class="eng-svg" id="g-svg" viewBox="0 0 520 190" role="img" aria-label="Proportional building massing diagram"></svg>
+          </div>
+
+          <div class="eng-stat-grid">
+            <div>
+              <span class="eng-stat-label" data-t="resMaxGfa">Gross Floor Area (GFA)</span>
+              <span class="eng-stat-val" id="g-out-gfa">0 m²</span>
+            </div>
+            <div>
+              <span class="eng-stat-label" data-t="resFootprint">Building Footprint</span>
+              <span class="eng-stat-val" id="g-out-foot">0 m²</span>
+            </div>
+            <div>
+              <span class="eng-stat-label" data-t="resOpen">Open Landscape / Courtyard</span>
+              <span class="eng-stat-val" id="g-out-open">0 m²</span>
+            </div>
+            <div>
+              <span class="eng-stat-label" data-t="resParking">Estimated Parking Bays</span>
+              <span class="eng-stat-val" id="g-out-park">0</span>
+            </div>
+          </div>
+
+          <ul class="eng-list" id="g-out-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 3: SOLAR SHADING & PASSIVE CLIMATE ADVISORY -->
+    <section class="eng-section" id="sec-solar" role="tabpanel" hidden>
+      <div class="eng-sec-head">
+        <div>
+          <span class="eng-sec-num">03</span>
+          <h2 class="eng-sec-title" data-t="solarTitle">Solar Shading &amp; Passive Climate Advisory</h2>
+          <p class="eng-sec-lead" data-t="solarLead">Calculate optimal horizontal overhang projections using summer and winter solar altitude angles for regional energy efficiency.</p>
+        </div>
+      </div>
+
+      <div class="eng-grid">
+        <div class="eng-controls">
+          <div class="eng-field-row">
+            <div class="eng-field">
+              <label for="s-orient" class="eng-label" data-t="lblOrientation">Facade Orientation</label>
+              <select id="s-orient" class="eng-select">
+                <option value="S" selected data-t="optSouth">South (Primary Solar)</option>
+                <option value="W" data-t="optWest">West (Peak Afternoon Heat)</option>
+                <option value="E" data-t="optEast">East (Morning Sun)</option>
+                <option value="N" data-t="optNorth">North (Diffuse Daylight)</option>
+              </select>
+            </div>
+            <div class="eng-field">
+              <label for="s-climate" class="eng-label" data-t="lblClimate">Climate Zone</label>
+              <select id="s-climate" class="eng-select">
+                <option value="arid" selected data-t="optArid">Hot-Arid (Erbil / Gulf · ~36°N)</option>
+                <option value="med" data-t="optMed">Highland / Mediterranean (~40°N)</option>
+                <option value="temp" data-t="optTemp">Temperate (~48°N)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="eng-field-row">
+            <div class="eng-field">
+              <label for="s-winh" class="eng-label">
+                <span data-t="lblWinHeight">Glazing Height (m)</span>
+                <span class="eng-label-val" id="s-winh-readout">2.8 m</span>
+              </label>
+              <input type="range" id="s-winh" class="eng-range" min="1.2" max="5.0" step="0.1" value="2.8">
+            </div>
+            <div class="eng-field">
+              <label for="s-wwr" class="eng-label">
+                <span data-t="lblWwr">Window-to-Wall Ratio (%)</span>
+                <span class="eng-label-val" id="s-wwr-readout">35%</span>
+              </label>
+              <input type="range" id="s-wwr" class="eng-range" min="10" max="80" step="5" value="35">
+            </div>
+          </div>
+        </div>
+
+        <div class="eng-output">
+          <div class="eng-diagram-box">
+            <div class="eng-diagram-title">
+              <span data-t="diagSolar">Solar Altitude Section (Summer vs. Winter)</span>
+              <span id="s-angles-readout">Summer 77° · Winter 30°</span>
+            </div>
+            <svg class="eng-svg" id="s-svg" viewBox="0 0 520 220" role="img" aria-label="Solar overhang shading section diagram"></svg>
+          </div>
+
+          <div class="eng-stat-grid">
+            <div>
+              <span class="eng-stat-label" data-t="resOverhang">Recommended Overhang Depth</span>
+              <span class="eng-stat-val" id="s-out-depth">0.00 m</span>
+            </div>
+            <div>
+              <span class="eng-stat-label" data-t="resGain">Passive Heat Risk</span>
+              <span class="eng-stat-val" id="s-out-risk">Moderate</span>
+            </div>
+          </div>
+
+          <ul class="eng-list" id="s-out-tips"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 4: SITE ENGINEER UNIT & CONCRETE VOLUME CONVERTER -->
+    <section class="eng-section" id="sec-units" role="tabpanel" hidden>
+      <div class="eng-sec-head">
+        <div>
+          <span class="eng-sec-num">04</span>
+          <h2 class="eng-sec-title" data-t="unitsTitle">Site Unit &amp; Concrete Volume Calculator</h2>
+          <p class="eng-sec-lead" data-t="unitsLead">Instant conversions including regional Donum (2,500 m²) plus quick reinforced concrete volume estimation for slabs, footings, and beams.</p>
+        </div>
+      </div>
+
+      <div class="eng-conv-grid">
+        <div class="eng-conv-card">
+          <h3 class="eng-conv-title" data-t="areaConvTitle">Land &amp; Area Converter</h3>
+          <p class="eng-conv-sub" data-t="areaConvSub">Edit any field to convert across international and Kurdish/Iraqi standards.</p>
+          <div class="eng-field-row" style="margin-bottom:14px;">
+            <div class="eng-field">
+              <label for="u-sqm" class="eng-label">Square Meters (m²)</label>
+              <input type="number" id="u-sqm" class="eng-input" value="2500" step="any">
+            </div>
+            <div class="eng-field">
+              <label for="u-donum" class="eng-label" data-t="lblDonum">Donum / دۆنم (2,500 m²)</label>
+              <input type="number" id="u-donum" class="eng-input" value="1" step="any">
+            </div>
+          </div>
+          <div class="eng-field-row">
+            <div class="eng-field">
+              <label for="u-sqft" class="eng-label">Square Feet (ft²)</label>
+              <input type="number" id="u-sqft" class="eng-input" value="26909.8" step="any">
+            </div>
+            <div class="eng-field">
+              <label for="u-ha" class="eng-label">Hectares (ha)</label>
+              <input type="number" id="u-ha" class="eng-input" value="0.25" step="any">
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid #ECECE8;margin:24px 0;">
+
+          <h3 class="eng-conv-title" data-t="lenConvTitle">Length &amp; Dimension Converter</h3>
+          <div class="eng-field-row" style="margin-top:14px;">
+            <div class="eng-field">
+              <label for="l-m" class="eng-label">Meters (m)</label>
+              <input type="number" id="l-m" class="eng-input" value="3.2" step="any">
+            </div>
+            <div class="eng-field">
+              <label for="l-cm" class="eng-label">Centimeters (cm)</label>
+              <input type="number" id="l-cm" class="eng-input" value="320" step="any">
+            </div>
+          </div>
+          <div class="eng-field-row" style="margin-top:14px;">
+            <div class="eng-field">
+              <label for="l-mm" class="eng-label">Millimeters (mm)</label>
+              <input type="number" id="l-mm" class="eng-input" value="3200" step="any">
+            </div>
+            <div class="eng-field">
+              <label for="l-ft" class="eng-label">Feet (ft)</label>
+              <input type="number" id="l-ft" class="eng-input" value="10.499" step="any">
+            </div>
+          </div>
+        </div>
+
+        <div class="eng-conv-card">
+          <h3 class="eng-conv-title" data-t="concTitle">Concrete Quantity Estimator</h3>
+          <p class="eng-conv-sub" data-t="concSub">Quick volume check for slabs, grade beams, columns, or footings (+5% wastage).</p>
+          <div class="eng-field-row" style="margin-bottom:14px;">
+            <div class="eng-field">
+              <label for="q-len" class="eng-label" data-t="lblLen">Length (m)</label>
+              <input type="number" id="q-len" class="eng-input" value="12" min="0" step="0.1">
+            </div>
+            <div class="eng-field">
+              <label for="q-wid" class="eng-label" data-t="lblWid">Width (m)</label>
+              <input type="number" id="q-wid" class="eng-input" value="8" min="0" step="0.1">
+            </div>
+          </div>
+          <div class="eng-field-row" style="margin-bottom:20px;">
+            <div class="eng-field">
+              <label for="q-thk" class="eng-label" data-t="lblThk">Thickness / Height (m)</label>
+              <input type="number" id="q-thk" class="eng-input" value="0.20" min="0" step="0.01">
+            </div>
+            <div class="eng-field">
+              <label for="q-cnt" class="eng-label" data-t="lblQty">Element Count</label>
+              <input type="number" id="q-cnt" class="eng-input" value="1" min="1" step="1">
+            </div>
+          </div>
+
+          <div class="eng-result-hero" style="margin-bottom:16px;padding-bottom:16px;">
+            <p class="eng-result-kicker" data-t="resConcVol">Ready-Mix Order Volume (incl. 5% waste)</p>
+            <p class="eng-result-big" id="q-out-vol">20.16 m³</p>
+            <p class="eng-result-sub" id="q-out-net">Net volume: 19.20 m³</p>
+          </div>
+
+          <ul class="eng-list" id="q-out-list"></ul>
+          <p class="eng-note" data-t="concNote">Material approximations assume standard C30 structural concrete mix (~350 kg/m³ cement) and typical slab reinforcement (~95 kg/m³ steel). Always verify with stamped structural drawings.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sec-footer" id="contact">
+    <div class="footer-top-grid">
+      <nav class="footer-nav-cols" aria-label="Footer directory">
+        <div>
+          <h2 class="footer-col-heading">Commissions</h2>
+          <ul class="footer-col-list">
+            <li><a href="./work.html" class="footer-col-link">Selected Work</a></li>
+            <li><a href="./case-study.html?project=ojai-farmhouse" class="footer-col-link">Case Studies</a></li>
+            <li><a href="./materials.html" class="footer-col-link">Materiality</a></li>
+            <li><a href="./practice.html#process" class="footer-col-link">Spatial Process</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-col-heading">Studio</h2>
+          <ul class="footer-col-list">
+            <li><a href="./about.html" class="footer-col-link">About Lanya</a></li>
+            <li><a href="./practice.html" class="footer-col-link">Practice</a></li>
+            <li><a href="./index.html" class="footer-col-link">Editorial Home</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-col-heading">Connect</h2>
+          <ul class="footer-col-list">
+            <li><a href="./inquiries.html" class="footer-col-link">Inquiries</a></li>
+            <li><a href="#top" class="footer-col-link">Back to Top</a></li>
+            <li><button type="button" class="footer-col-link" data-copy-email="hello@diwanatelier.studio">Copy Email</button></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="footer-newsletter-col">
+        <h2 class="footer-newsletter-heading">Monograph Dispatches</h2>
+        <form class="footer-form" id="footer-form" novalidate>
+          <div class="footer-pill-field">
+            <label for="footer-email" class="sr-only">Your email address</label>
+            <input id="footer-email" name="email" type="email" required placeholder="Your email address" autocomplete="email" class="footer-input">
+            <button type="submit" class="footer-submit" aria-label="Subscribe to studio dispatches"><span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+        <p class="footer-status" id="footer-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="footer-brand-stage"><p class="footer-wordmark" aria-label="Diwan Atelier">DIWAN</p></div>
+  </footer>
+
+  <script>
+    const DICT = {
+      en: {
+        kicker: "Building Engineering Workbench",
+        title: "Technical Planning Tools",
+        subtitle: "Preliminary calculators for architects, structural engineers, and clients—estimating construction budgets, zoning ratios, passive solar shading, site unit conversions, and concrete quantities before schematic design begins.",
+        tabCost: "01. Cost Estimator",
+        tabGfa: "02. Plot Ratio & GFA",
+        tabSolar: "03. Solar & Climate",
+        tabUnits: "04. Units & Concrete",
+        costTitle: "Construction Cost & Fee Estimator",
+        costLead: "Preliminary order-of-magnitude budget and multidisciplinary design fee breakdown calibrated by building typology, specification grade, and region.",
+        lblTypology: "Building Typology",
+        optVilla: "Private Residence / Villa",
+        optMulti: "Multi-Story Residential",
+        optCommercial: "Commercial / Office",
+        optHospitality: "Hospitality / Boutique Hotel",
+        optHeritage: "Heritage Restoration",
+        lblRegion: "Region Cost Index",
+        optKrd: "Kurdistan / Iraq",
+        optGulf: "Gulf / UAE",
+        optIntl: "Europe / International",
+        lblFloorArea: "Total Built-Up Area",
+        lblFloors: "Floors Above Ground",
+        lblTier: "Specification Tier",
+        optShell: "Core & Shell (Structure)",
+        optStandard: "Architectural Standard",
+        optLuxury: "Bespoke Luxury",
+        optMuseum: "Museum / Flagship Grade",
+        lblBasement: "Include Underground Basement / Parking Level (+22% Structural Cost)",
+        resEstRange: "Estimated Total Construction Budget",
+        resDesignFee: "Full Engineering & Design Fee",
+        resTimeline: "Estimated Delivery Timeline",
+        resFeeSplit: "Discipline Allocation (Structure · MEP · Supervision)",
+        legArch: "Architecture & Structure",
+        legMep: "MEP / HVAC / Electrical",
+        legSup: "Site Supervision",
+        costDisclaimer: "Preliminary benchmark for early feasibility planning only. Final tender pricing depends on soil investigation, structural loads, import tariffs, and BOQ engineering drawings.",
+        btnSendBrief: "Send Estimate to Inquiry Brief →",
+        btnPrint: "Print Summary (PDF)",
+        gfaTitle: "Plot Ratio, GFA & Site Massing",
+        gfaLead: "Verify zoning envelope, ground coverage, courtyard balance, net usable space, and baseline parking requirements.",
+        lblPlotArea: "Total Land / Plot Area (m²)",
+        lblCoverage: "Ground Coverage (%)",
+        lblEfficiency: "Net Efficiency Ratio (%)",
+        lblUse: "Primary Occupancy",
+        diagMassing: "Proportional Site Section & Massing",
+        resMaxGfa: "Gross Floor Area (GFA)",
+        resFootprint: "Building Footprint",
+        resOpen: "Open Landscape / Courtyard",
+        resParking: "Estimated Parking Bays",
+        solarTitle: "Solar Shading & Passive Climate Advisory",
+        solarLead: "Calculate optimal horizontal overhang projections using summer and winter solar altitude angles for regional energy efficiency.",
+        lblOrientation: "Facade Orientation",
+        optSouth: "South (Primary Solar)",
+        optWest: "West (Peak Afternoon Heat)",
+        optEast: "East (Morning Sun)",
+        optNorth: "North (Diffuse Daylight)",
+        lblClimate: "Climate Zone",
+        optArid: "Hot-Arid (Erbil / Gulf · ~36°N)",
+        optMed: "Highland / Mediterranean (~40°N)",
+        optTemp: "Temperate (~48°N)",
+        lblWinHeight: "Glazing Height (m)",
+        lblWwr: "Window-to-Wall Ratio (%)",
+        diagSolar: "Solar Altitude Section (Summer vs. Winter)",
+        resOverhang: "Recommended Overhang Depth",
+        resGain: "Passive Heat Risk",
+        unitsTitle: "Site Unit & Concrete Volume Calculator",
+        unitsLead: "Instant conversions including regional Donum (2,500 m²) plus quick reinforced concrete volume estimation for slabs, footings, and beams.",
+        areaConvTitle: "Land & Area Converter",
+        areaConvSub: "Edit any field to convert across international and Kurdish/Iraqi standards.",
+        lblDonum: "Donum (2,500 m²)",
+        lenConvTitle: "Length & Dimension Converter",
+        concTitle: "Concrete Quantity Estimator",
+        concSub: "Quick volume check for slabs, grade beams, columns, or footings (+5% wastage).",
+        lblLen: "Length (m)",
+        lblWid: "Width (m)",
+        lblThk: "Thickness / Height (m)",
+        lblQty: "Element Count",
+        resConcVol: "Ready-Mix Order Volume (incl. 5% waste)",
+        concNote: "Material approximations assume standard C30 structural concrete mix (~350 kg/m³ cement) and typical slab reinforcement (~95 kg/m³ steel). Always verify with stamped structural drawings.",
+        months: "months",
+        riskLow: "Low",
+        riskMod: "Moderate",
+        riskHigh: "High",
+        riskCrit: "Very High",
+      },
+      ku: {
+        kicker: "ئامرازەکانی ئەندازیاری بیناسازی",
+        title: "بەشی هەژمارکردنی تەکنیکی",
+        subtitle: "ئامرازە پێشوەختەکان بۆ ئەندازیارانی تەلارسازی، ستڕاکچەر و کڕیاران: خەمڵاندنی تێچووی دروستکردن، ڕووبەری گشتی بینا (GFA)، لێکدانەوەی سێبەری خۆر، گۆڕینی یەکەکان بە دۆنم و حیسابکردنی قەبارەی کۆنکرێت.",
+        tabCost: "01. خەمڵاندنی تێچوو",
+        tabGfa: "02. ڕووبەری بینا و GFA",
+        tabSolar: "03. خۆر و ئاووهەوا",
+        tabUnits: "04. یەکەکان و کۆنکرێت",
+        costTitle: "خەمڵاندنی تێچووی دروستکردن و نەخشەسازی",
+        costLead: "خەمڵاندنی سەرەتایی بۆ بودجەی بینا و کرێی نەخشەی تەلارسازی، ستڕاکچەر، میکانیک و کارەبا، بەپێی جۆری پڕۆژە و ناوچە.",
+        lblTypology: "جۆری بینا",
+        optVilla: "ڤێلا / خانووی تایبەت",
+        optMulti: "بینای نیشتەجێبوون (چەند نهۆم)",
+        optCommercial: "بازرگانی / ئۆفیس",
+        optHospitality: "میوانخانە / هۆتێل",
+        optHeritage: "نۆژەنکردنەوەی شوێنەواری",
+        lblRegion: "ناوچە و پێوەری تێچوو",
+        optKrd: "کوردستان / عێراق",
+        optGulf: "کەنداو / ئیمارات",
+        optIntl: "ئەورووپا / نێودەوڵەتی",
+        lblFloorArea: "کۆی ڕووبەری بینا (m²)",
+        lblFloors: "ژمارەی نهۆمەکان",
+        lblTier: "ئاستی کەرەستە و فینیشینگ",
+        optShell: "تەنها هەیکەل (ستڕاکچەر)",
+        optStandard: "ئاستی تەلارسازیی ستاندارد",
+        optLuxury: "ئاستی لوکس و تایبەت",
+        optMuseum: "ئاستی مۆزەخانە / نایاب",
+        lblBasement: "زیادکردنی ژێرزەمین / گەراج (+22% تێچووی ستڕاکچەر)",
+        resEstRange: "خەمڵاندنی کۆی تێچووی دروستکردن",
+        resDesignFee: "کرێی دیزاین و ئەندازیاری",
+        resTimeline: "ماوەی خەمڵێندراوی جێبەجێکردن",
+        resFeeSplit: "دابەشکردنی پسپۆڕییەکان (ستڕاکچەر · MEP · سەرپەرشتی)",
+        legArch: "تەلارسازی و ستڕاکچەر",
+        legMep: "میکانیک و کارەبا (MEP)",
+        legSup: "سەرپەرشتیاری پرۆژە",
+        costDisclaimer: "ئەمە خەمڵاندنی سەرەتاییە بۆ پلاندانان. نرخی کۆتایی پشت بە تاقیکردنەوەی خاک، باری ستڕاکچەر، کەرەستە و جەدوەلی کەمێت (BOQ) دەبەستێت.",
+        btnSendBrief: "ناردنی خەمڵاندنەکە بۆ داواکاری →",
+        btnPrint: "چاپکردنی ڕاپۆرت (PDF)",
+        gfaTitle: "ڕێژەی زەوی، ڕووبەری بینا و پارکینگ",
+        gfaLead: "پشکنینی ڕێژەی داپۆشینی زەوی، باخچە و حەوشە، ڕووبەری بەکارهێنراوی ڕاستەقینە و پێداویستی پارکینگ.",
+        lblPlotArea: "کۆی ڕووبەری زەوی (m²)",
+        lblCoverage: "ڕێژەی داپۆشینی زەوی (%)",
+        lblEfficiency: "ڕێژەی کارایی ڕووبەری ناوەوە (%)",
+        lblUse: "جۆری بەکارهێنان",
+        diagMassing: "وێنەی بڕگەی بینا و ڕێژەی زەوی",
+        resMaxGfa: "کۆی ڕووبەری بینا (GFA)",
+        resFootprint: "بەرپێی بینا لەسەر زەوی",
+        resOpen: "ڕووبەری کراوە / باخچە",
+        resParking: "ژمارەی پارکینگی پێویست",
+        solarTitle: "شیکاریی سێبەری خۆر و گەرما",
+        solarLead: "هەژمارکردنی قووڵایی سێبەری گونجاو (Overhang) بەپێی گۆشەی خۆری هاوین و زستان بۆ کەمکردنەوەی گەرما.",
+        lblOrientation: "ئاڕاستەی ڕووی بینا",
+        optSouth: "باشوور (خۆری سەرەکی)",
+        optWest: "ڕۆژئاوا (تینی گەرمای دوای نیوەڕۆ)",
+        optEast: "ڕۆژهەڵات (خۆری بەیانی)",
+        optNorth: "باکوور (ڕووناکی نەرم)",
+        lblClimate: "ناوچەی کەشوهەوا",
+        optArid: "گەرم و وشک (هەولێر / کەنداو · ~36°N)",
+        optMed: "کویستانی / دەریای ناوەڕاست (~40°N)",
+        optTemp: "مامناوەند (~48°N)",
+        lblWinHeight: "بەرزی پەنجەرە (m)",
+        lblWwr: "ڕێژەی شووشە لە دیوار (%)",
+        diagSolar: "بڕگەی گۆشەی خۆر (هاوین بەرامبەر زستان)",
+        resOverhang: "قووڵایی سێبەری پێشنیارکراو",
+        resGain: "مەترسیی وەرگرتنی گەرما",
+        unitsTitle: "گۆڕینی یەکەکان و قەبارەی کۆنکرێت",
+        unitsLead: "گۆڕینی خێرای مەتر دووجا بۆ دۆنم (2,500 m²) و پێ دووجا، لەگەڵ هەژمارکردنی بڕی کۆنکرێت و شیش و چیمەنتۆ.",
+        areaConvTitle: "گۆڕینی ڕووبەری زەوی",
+        areaConvSub: "هەر خانەیەک بگۆڕە بۆ گۆڕینی خێرا بۆ دۆنم و پێوەری نێودەوڵەتی.",
+        lblDonum: "دۆنم (2,500 m²)",
+        lenConvTitle: "گۆڕینی درێژی و پێوانە",
+        concTitle: "هەژمارکەری بڕی کۆنکرێت",
+        concSub: "حیسابکردنی قەبارەی سەقف، پایە و بناغە (+5% زیادەی بەفیڕۆچوون).",
+        lblLen: "درێژی (m)",
+        lblWid: "پانی (m)",
+        lblThk: "ئەستووری / بەرزی (m)",
+        lblQty: "ژمارە",
+        resConcVol: "قەبارەی کۆنکرێتی داواکراو (+5%)",
+        concNote: "خەمڵاندنەکە لەسەر بنەمای کۆنکرێتی ستڕاکچەری C30 (~350 کگم چیمەنتۆ/m³) و شیشی مامناوەند (~95 کگم/m³) کراوە. هەمیشە بە نەخشەی ستڕاکچەر پشتڕاستی بکەرەوە.",
+        months: "مانگ",
+        riskLow: "نزم",
+        riskMod: "مامناوەند",
+        riskHigh: "بەرز",
+        riskCrit: "زۆر بەرز",
+      },
+      ar: {
+        kicker: "منصة الهندسة المعمارية والإنشائية",
+        title: "أدوات التخطيط الهندسي",
+        subtitle: "حاسبات أولية للمهندسين المعماريين والإنشائيين والعملاء لتقدير تكلفة البناء، ونسبة التغطية والمساحة الطابقية، والتظليل الشمسي، وتحويل الوحدات وحساب كميات الخرسانة.",
+        tabCost: "01. تقدير التكلفة",
+        tabGfa: "02. نسبة البناء و GFA",
+        tabSolar: "03. الشمس والمناخ",
+        tabUnits: "04. الوحدات والخرسانة",
+        costTitle: "تقدير تكلفة البناء وأتعاب التصميم",
+        costLead: "تقدير أولي للميزانية الإجمالية وتوزيع أتعاب التصميم المعماري والإنشائي والكهروميكانيكي حسب نوع المبنى ومستوى التشطيب.",
+        lblTypology: "نوع المبنى",
+        optVilla: "فيلا / مسكن خاص",
+        optMulti: "سكني متعدد الطوابق",
+        optCommercial: "تجاري / مكاتب",
+        optHospitality: "ضيافة / فندق",
+        optHeritage: "ترميم تراثي",
+        lblRegion: "مؤشر تكلفة المنطقة",
+        optKrd: "كردستان / العراق",
+        optGulf: "الخليج / الإمارات",
+        optIntl: "أوروبا / دولي",
+        lblFloorArea: "إجمالي مساحة البناء",
+        lblFloors: "عدد الطوابق",
+        lblTier: "مستوى التشطيب",
+        optShell: "هيكل عظم (إنشائي)",
+        optStandard: "تشطيب معماري قياسي",
+        optLuxury: "تشطيب فاخر مخصص",
+        optMuseum: "مستوى متاحف / ممتاز",
+        lblBasement: "إضافة طابق قبو / مواقف (+22% من التكلفة الإنشائية)",
+        resEstRange: "التكلفة التقديرية الإجمالية للبناء",
+        resDesignFee: "أتعاب التصميم والهندسة الكاملة",
+        resTimeline: "المدة التقديرية للتنفيذ",
+        resFeeSplit: "توزيع التخصصات (إنشائي · MEP · إشراف)",
+        legArch: "معماري وإنشائي",
+        legMep: "ميكانيك وكهرباء (MEP)",
+        legSup: "الإشراف الهندسي",
+        costDisclaimer: "مؤشر أولي للتخطيط ودراسة الجدوى فقط. يعتمد السعر النهائي على فحص التربة والأحمال الإنشائية وجدول الكميات (BOQ).",
+        btnSendBrief: "إرسال التقدير إلى نموذج التواصل ←",
+        btnPrint: "طباعة التقرير (PDF)",
+        gfaTitle: "نسبة التغطية والمساحة الطابقية",
+        gfaLead: "التحقق من حدود الأرض، ونسبة البناء، والمساحات المفتوحة، والكفاءة الصافية، وعدد المواقف المطلوبة.",
+        lblPlotArea: "مساحة الأرض الإجمالية (m²)",
+        lblCoverage: "نسبة التغطية الأرضية (%)",
+        lblEfficiency: "نسبة الكفاءة الصافية (%)",
+        lblUse: "نوع الاستخدام",
+        diagMassing: "مقطع تناسبي للمبنى والأرض",
+        resMaxGfa: "المساحة الطابقية الإجمالية (GFA)",
+        resFootprint: "بصمة المبنى",
+        resOpen: "المساحة المفتوحة / الفناء",
+        resParking: "مواقف السيارات التقديرية",
+        solarTitle: "التظليل الشمسي والتصميم المناخي",
+        solarLead: "حساب عمق البروز الأفقي الأمثل بناءً على زوايا الشمس صيفاً وشتاءً لتقليل الأحمال الحرارية.",
+        lblOrientation: "توجيه الواجهة",
+        optSouth: "جنوب (إشعاع أساسي)",
+        optWest: "غرب (ذروة حرارة العصر)",
+        optEast: "شرق (شمس الصباح)",
+        optNorth: "شمال (إضاءة طبيعية ناعمة)",
+        lblClimate: "النطاق المناخي",
+        optArid: "حار جاف (أربيل / الخليج · ~36°N)",
+        optMed: "جبلي / متوسطي (~40°N)",
+        optTemp: "معتدل (~48°N)",
+        lblWinHeight: "ارتفاع النافذة (m)",
+        lblWwr: "نسبة الزجاج للجدار (%)",
+        diagSolar: "مقطع زوايا الشمس (صيفاً مقابل شتاءً)",
+        resOverhang: "عمق البروز المقترح",
+        resGain: "مخاطر الكسب الحراري",
+        unitsTitle: "تحويل الوحدات وحساب الخرسانة",
+        unitsLead: "تحويل فوري يشمل الدونم (2,500 م²) بالإضافة إلى تقدير سريع لحجم الخرسانة المسلحة والأسمنت والحديد.",
+        areaConvTitle: "محوّل مساحات الأراضي",
+        areaConvSub: "عدّل أي حقل للتحويل بين الوحدات الدولية والدونم.",
+        lblDonum: "دونم (2,500 m²)",
+        lenConvTitle: "محوّل الأطوال والأبعاد",
+        concTitle: "حاسبة كميات الخرسانة",
+        concSub: "تقدير سريع للبلاطات والقواعد والأعمدة (+5% هدر).",
+        lblLen: "الطول (m)",
+        lblWid: "العرض (m)",
+        lblThk: "السماكة / الارتفاع (m)",
+        lblQty: "العدد",
+        resConcVol: "الحجم المطلوب للصب (+5%)",
+        concNote: "تستند القيم إلى خرسانة C30 (~350 كغم أسمنت/م³) وحديد تسليح متوسط (~95 كغم/م³). يجب الاعتماد على المخططات الإنشائية المعتمدة.",
+        months: "شهراً",
+        riskLow: "منخفض",
+        riskMod: "متوسط",
+        riskHigh: "مرتفع",
+        riskCrit: "مرتفع جداً",
+      },
+    };
+
+    const getLang = () => (window.DIWAN_I18N ? window.DIWAN_I18N.getLang() : "en");
+    const tr = (k) => (DICT[getLang()] || DICT.en)[k] || DICT.en[k] || k;
+    let useSqft = false;
+
+    function fmtUSD(n) {
+      return "$" + Math.round(n).toLocaleString("en-US");
+    }
+
+    function applyTranslations() {
+      document.querySelectorAll("[data-t]").forEach((el) => {
+        const key = el.getAttribute("data-t");
+        if (DICT[getLang()]?.[key] || DICT.en[key]) {
+          el.textContent = tr(key);
+        }
+      });
+      calcCost();
+      calcGfa();
+      calcSolar();
+      calcConcrete();
+    }
+
+    // Tab switching
+    document.querySelectorAll("[data-eng-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-eng-tab");
+        document.querySelectorAll("[data-eng-tab]").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        document.getElementById("sec-cost").hidden = target !== "cost";
+        document.getElementById("sec-gfa").hidden = target !== "gfa";
+        document.getElementById("sec-solar").hidden = target !== "solar";
+        document.getElementById("sec-units").hidden = target !== "units";
+      });
+    });
+
+    // 1. COST ESTIMATOR
+    const BASE_RATE = { villa: 820, multi: 640, commercial: 780, hospitality: 1180, heritage: 1350 };
+    const REGION_MULT = { krd: 0.72, gulf: 1.38, intl: 2.15 };
+    const TIER_MULT = { shell: 0.45, standard: 1.0, luxury: 1.55, museum: 2.1 };
+    const FEE_PCT = { villa: 0.085, multi: 0.06, commercial: 0.068, hospitality: 0.085, heritage: 0.11 };
+
+    function syncAreaFromSlider() {
+      const val = Number(document.getElementById("c-area").value) || 450;
+      document.getElementById("c-area-num").value = val;
+      calcCost();
+    }
+    function syncAreaFromNum() {
+      const val = Math.max(20, Number(document.getElementById("c-area-num").value) || 450);
+      document.getElementById("c-area").value = Math.min(5000, Math.max(100, val));
+      calcCost();
+    }
+
+    document.getElementById("unit-sqm").addEventListener("click", () => {
+      useSqft = false;
+      document.getElementById("unit-sqm").setAttribute("aria-pressed", "true");
+      document.getElementById("unit-sqft").setAttribute("aria-pressed", "false");
+      calcCost();
+    });
+    document.getElementById("unit-sqft").addEventListener("click", () => {
+      useSqft = true;
+      document.getElementById("unit-sqm").setAttribute("aria-pressed", "false");
+      document.getElementById("unit-sqft").setAttribute("aria-pressed", "true");
+      calcCost();
+    });
+
+    function calcCost() {
+      const type = document.getElementById("c-type").value;
+      const region = document.getElementById("c-region").value;
+      const tier = document.getElementById("c-tier").value;
+      const floors = Number(document.getElementById("c-floors").value) || 2;
+      const basement = document.getElementById("c-basement").checked;
+      const areaSqm = Math.max(20, Number(document.getElementById("c-area-num").value) || 450);
+
+      const displayArea = useSqft ? `${Math.round(areaSqm * 10.7639).toLocaleString()} ft²` : `${Math.round(areaSqm).toLocaleString()} m²`;
+      document.getElementById("c-area-readout").textContent = displayArea;
+
+      const floorFactor = floors >= 9 ? 1.18 : floors >= 5 ? 1.09 : 1.0;
+      const basementFactor = basement ? 1.22 : 1.0;
+      const unitRateSqm = BASE_RATE[type] * REGION_MULT[region] * TIER_MULT[tier] * floorFactor * basementFactor;
+      const midTotal = unitRateSqm * areaSqm;
+      const lowTotal = midTotal * 0.9;
+      const highTotal = midTotal * 1.14;
+
+      const feeRate = FEE_PCT[type] * (tier === "shell" ? 0.72 : 1.0);
+      const designFee = midTotal * feeRate;
+      const archFee = designFee * 0.48;
+      const mepFee = designFee * 0.3;
+      const supFee = designFee * 0.22;
+
+      const months = Math.max(8, Math.round(7 + Math.sqrt(areaSqm) * 0.42 + floors * 1.1 + (basement ? 3 : 0)));
+
+      document.getElementById("c-out-range").textContent = `${fmtUSD(lowTotal)} – ${fmtUSD(highTotal)}`;
+      const perUnitLabel = useSqft ? `${fmtUSD(unitRateSqm / 10.7639)} / ft² · USD` : `${fmtUSD(unitRateSqm)} / m² · USD`;
+      document.getElementById("c-out-unit").textContent = perUnitLabel;
+      document.getElementById("c-out-fee").textContent = fmtUSD(designFee);
+      document.getElementById("c-out-time").textContent = `${months} ${tr("months")}`;
+
+      document.getElementById("c-out-breakdown").innerHTML = `
+        <li><span>${tr("legArch")}</span><strong>${fmtUSD(archFee)}</strong></li>
+        <li><span>${tr("legMep")}</span><strong>${fmtUSD(mepFee)}</strong></li>
+        <li><span>${tr("legSup")}</span><strong>${fmtUSD(supFee)}</strong></li>
+      `;
+
+      const scopeMap = {
+        villa: "Private Residence",
+        multi: "Private Residence",
+        commercial: "Gallery / Cultural",
+        hospitality: "Hospitality / Salon",
+        heritage: "Heritage Restoration",
+      };
+      const budgetBand = midTotal < 1500000 ? "$750k – $1.5M" : midTotal < 3000000 ? "$1.5M – $3M" : midTotal < 6000000 ? "$3M – $6M" : "$6M+";
+      const summaryNote = `Estimated from Engineering Tools: ${type.toUpperCase()} | ${Math.round(areaSqm)} m² | ${floors} floors${basement ? " + basement" : ""} | Tier: ${tier} | Budget: ${fmtUSD(lowTotal)} – ${fmtUSD(highTotal)} | Timeline: ~${months} mos.`;
+      document.getElementById("c-send-inquiry").href = `./inquiries.html?scope=${encodeURIComponent(scopeMap[type])}&budget=${encodeURIComponent(budgetBand)}&notes=${encodeURIComponent(summaryNote)}`;
+    }
+
+    document.getElementById("c-area").addEventListener("input", syncAreaFromSlider);
+    document.getElementById("c-area-num").addEventListener("input", syncAreaFromNum);
+    ["c-type", "c-region", "c-floors", "c-tier", "c-basement"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", calcCost);
+    });
+    document.getElementById("btn-print-report").addEventListener("click", () => window.print());
+
+    // 2. PLOT RATIO & GFA
+    function calcGfa() {
+      const plot = Math.max(50, Number(document.getElementById("g-plot-num").value) || 600);
+      const covPct = Number(document.getElementById("g-cov").value) || 55;
+      const floors = Number(document.getElementById("g-floors").value) || 3;
+      const effPct = Number(document.getElementById("g-eff").value) || 82;
+      const use = document.getElementById("g-use").value;
+
+      document.getElementById("g-plot-readout").textContent = `${plot.toLocaleString()} m²`;
+      document.getElementById("g-cov-readout").textContent = `${covPct}%`;
+      document.getElementById("g-floors-readout").textContent = String(floors);
+      document.getElementById("g-eff-readout").textContent = `${effPct}%`;
+
+      const footprint = plot * (covPct / 100);
+      const openArea = plot - footprint;
+      const gfa = footprint * floors;
+      const far = gfa / plot;
+      const netUsable = gfa * (effPct / 100);
+      const circulation = gfa - netUsable;
+      const parkPerSqm = use === "off" ? 55 : use === "hot" ? 95 : 130;
+      const parking = Math.max(1, Math.ceil(gfa / parkPerSqm));
+
+      document.getElementById("g-far-badge").textContent = `FAR ${far.toFixed(2)}`;
+      document.getElementById("g-out-gfa").textContent = `${Math.round(gfa).toLocaleString()} m²`;
+      document.getElementById("g-out-foot").textContent = `${Math.round(footprint).toLocaleString()} m²`;
+      document.getElementById("g-out-open").textContent = `${Math.round(openArea).toLocaleString()} m²`;
+      document.getElementById("g-out-park").textContent = String(parking);
+
+      const lang = getLang();
+      const lNet = lang === "ku" ? "ڕووبەری بەکارهێنراوی ڕاستەقینە (Net)" : lang === "ar" ? "المساحة الصافية القابلة للاستخدام" : "Net Usable Area";
+      const lCore = lang === "ku" ? "پلیکانە، ئەسانسۆر و ڕێڕەو (Core)" : lang === "ar" ? "الممرات والخدمات والقلب الإنشائي" : "Core, Walls & Circulation";
+      const lDonum = lang === "ku" ? "ڕووبەری زەوی بە دۆنم" : lang === "ar" ? "مساحة الأرض بالدونم" : "Plot Size in Donum";
+      document.getElementById("g-out-list").innerHTML = `
+        <li><span>${lNet}</span><strong>${Math.round(netUsable).toLocaleString()} m²</strong></li>
+        <li><span>${lCore}</span><strong>${Math.round(circulation).toLocaleString()} m²</strong></li>
+        <li><span>${lDonum}</span><strong>${(plot / 2500).toFixed(3)}</strong></li>
+      `;
+
+      // Render dynamic proportional massing SVG
+      const svg = document.getElementById("g-svg");
+      const maxPlotW = 440;
+      const baseY = 160;
+      const startX = 40;
+      const bldgW = Math.max(40, (covPct / 100) * maxPlotW);
+      const floorH = Math.min(18, Math.max(6, Math.floor(124 / floors)));
+      const bldgH = floorH * floors;
+      const bldgX = startX + 16;
+      const lines = [];
+      for (let i = 1; i < floors; i++) {
+        const y = baseY - i * floorH;
+        lines.push(`<line x1="${bldgX}" y1="${y}" x2="${bldgX + bldgW}" y2="${y}" stroke="#FAFAF8" stroke-width="1"/>`);
+      }
+      svg.innerHTML = `
+        <rect x="${startX}" y="${baseY}" width="${maxPlotW}" height="8" fill="#DADADA"/>
+        <rect x="${bldgX}" y="${baseY - bldgH}" width="${bldgW}" height="${bldgH}" fill="#141414"/>
+        ${lines.join("")}
+        <line x1="${bldgX + bldgW + 12}" y1="${baseY}" x2="${startX + maxPlotW - 6}" y2="${baseY}" stroke="#6A6A6A" stroke-width="2"/>
+        <text x="${bldgX + bldgW / 2}" y="${Math.max(18, baseY - bldgH - 8)}" text-anchor="middle" fill="#111111" font-size="11" font-family="Inter, sans-serif">${floors}F · ${Math.round(covPct)}%</text>
+        <text x="${startX + maxPlotW / 2}" y="182" text-anchor="middle" fill="#5A5A5A" font-size="10.5" font-family="Inter, sans-serif">${plot.toLocaleString()} m² plot</text>
+      `;
+    }
+
+    document.getElementById("g-plot").addEventListener("input", () => {
+      document.getElementById("g-plot-num").value = document.getElementById("g-plot").value;
+      calcGfa();
+    });
+    document.getElementById("g-plot-num").addEventListener("input", () => {
+      const v = Math.max(50, Number(document.getElementById("g-plot-num").value) || 600);
+      document.getElementById("g-plot").value = Math.min(10000, Math.max(150, v));
+      calcGfa();
+    });
+    ["g-cov", "g-floors", "g-eff", "g-use"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcGfa);
+      document.getElementById(id).addEventListener("change", calcGfa);
+    });
+
+    // 3. SOLAR SHADING & PASSIVE CLIMATE
+    function calcSolar() {
+      const orient = document.getElementById("s-orient").value;
+      const climate = document.getElementById("s-climate").value;
+      const winH = Number(document.getElementById("s-winh").value) || 2.8;
+      const wwr = Number(document.getElementById("s-wwr").value) || 35;
+
+      document.getElementById("s-winh-readout").textContent = `${winH.toFixed(1)} m`;
+      document.getElementById("s-wwr-readout").textContent = `${wwr}%`;
+
+      const latAngles = {
+        arid: { summer: 77, winter: 30 },
+        med: { summer: 73, winter: 26 },
+        temp: { summer: 65, winter: 18 },
+      }[climate];
+
+      document.getElementById("s-angles-readout").textContent = `Summer ${latAngles.summer}° · Winter ${latAngles.winter}°`;
+
+      // Simple solar projection formula for shading full height at summer noon
+      const rad = (latAngles.summer * Math.PI) / 180;
+      let overhang = winH / Math.tan(rad);
+      if (orient === "S") overhang = Math.max(0.65, overhang * 1.15);
+      if (orient === "W" || orient === "E") overhang = Math.max(0.95, winH * 0.48);
+      if (orient === "N") overhang = 0.25;
+
+      let riskKey = "riskLow";
+      if (orient === "W" && wwr >= 35) riskKey = "riskCrit";
+      else if ((orient === "W" || orient === "S" || orient === "E") && wwr >= 45) riskKey = "riskHigh";
+      else if (orient !== "N" && wwr >= 25) riskKey = "riskMod";
+
+      document.getElementById("s-out-depth").textContent = `${overhang.toFixed(2)} m`;
+      document.getElementById("s-out-risk").textContent = tr(riskKey);
+
+      const lang = getLang();
+      const tips = {
+        en: [
+          ["Glazing Spec", climate === "arid" ? "Low-E Double Glazing (SHGC ≤ 0.30)" : "Triple / Low-E Double (U ≤ 1.1)"],
+          ["Shading Strategy", orient === "W" || orient === "E" ? "Add vertical exterior louvers / fins" : orient === "S" ? "Horizontal canopy blocks peak summer sun" : "Open diffuse daylight; avoid over-shading"],
+          ["Wall Insulation", climate === "arid" ? "High thermal mass + 80mm EPS/Rockwool" : "Continuous exterior insulation (100–120mm)"],
+        ],
+        ku: [
+          ["جۆری شووشە", climate === "arid" ? "دوو-چینەی Low-E دژە گەرما (SHGC ≤ 0.30)" : "سێ-چینەی عەزلی گەرما"],
+          ["جۆری سێبەر", orient === "W" || orient === "E" ? "پەردە و لوڤەری دەرەوەی ستوونی دابنێ" : orient === "S" ? "سێبەری ئاسۆیی خۆری هاوین دەگرێتەوە" : "ڕووناکی سروشتیی نەرم؛ سێبەری کەم پێویستە"],
+          ["عەزلی دیوار", climate === "arid" ? "دیواری ئەستوور + عەزلی 80mm" : "عەزلی دەرەوەی بەردەوام (100–120mm)"],
+        ],
+        ar: [
+          ["مواصفات الزجاج", climate === "arid" ? "زجاج مزدوج Low-E عازل للحرارة (SHGC ≤ 0.30)" : "زجاج مزدوج أو ثلاثي منخفض الانبعاثية"],
+          ["استراتيجية التظليل", orient === "W" || orient === "E" ? "إضافة كاسرات شمسية عمودية خارجية" : orient === "S" ? "بروز أفقي يحجب شمس الصيف ويسمح بشمس الشتاء" : "إضاءة طبيعية هادئة دون الحاجة لتظليل ثقيل"],
+          ["عزل الجدران", climate === "arid" ? "كتلة حرارية عالية + عزل 80mm" : "عزل حراري خارجي مستمر (100–120mm)"],
+        ],
+      }[lang];
+
+      document.getElementById("s-out-tips").innerHTML = tips.map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join("");
+
+      // Interactive SVG solar diagram
+      const svg = document.getElementById("s-svg");
+      const wallX = 180;
+      const roofY = 54;
+      const floorY = 188;
+      const winTop = roofY + 14;
+      const winBot = winTop + Math.min(115, Math.max(48, winH * 28));
+      const ovPx = Math.min(145, Math.max(20, overhang * 68));
+      const tipX = wallX + ovPx;
+      const sumDx = 120;
+      const sumDy = Math.tan((latAngles.summer * Math.PI) / 180) * sumDx;
+      const winDx = 160;
+      const winDy = Math.tan((latAngles.winter * Math.PI) / 180) * winDx;
+
+      svg.innerHTML = `
+        <rect x="60" y="${floorY}" width="400" height="8" fill="#141414"/>
+        <rect x="${wallX - 18}" y="${roofY}" width="18" height="${floorY - roofY}" fill="#141414"/>
+        <rect x="${wallX - 18}" y="${roofY - 12}" width="${ovPx + 18}" height="12" fill="#141414"/>
+        <line x1="${wallX - 9}" y1="${winTop}" x2="${wallX - 9}" y2="${winBot}" stroke="#8FA6DE" stroke-width="6"/>
+        <line x1="${tipX + sumDx}" y1="${Math.max(10, roofY - sumDy)}" x2="${tipX}" y2="${roofY}" stroke="#C9822B" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="${tipX + 4}" y1="${roofY}" x2="${tipX + 4 - 45}" y2="${Math.min(floorY, roofY + 45 * Math.tan((latAngles.summer * Math.PI) / 180))}" stroke="#C9822B" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <line x1="${tipX + winDx}" y1="${Math.max(10, roofY - winDy + 30)}" x2="${wallX - 28}" y2="${Math.min(floorY, roofY + 30 + (tipX + winDx - (wallX - 28)) * 0.25)}" stroke="#4B6FB8" stroke-width="1.8"/>
+        <text x="${wallX + ovPx / 2}" y="${roofY - 19}" text-anchor="middle" fill="#111111" font-size="11" font-weight="600" font-family="Inter, sans-serif">${overhang.toFixed(2)} m</text>
+        <text x="392" y="34" fill="#C9822B" font-size="11" font-family="Inter, sans-serif">Summer ${latAngles.summer}°</text>
+        <text x="392" y="138" fill="#4B6FB8" font-size="11" font-family="Inter, sans-serif">Winter ${latAngles.winter}°</text>
+        <text x="115" y="128" fill="#5A5A5A" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">Interior</text>
+      `;
+    }
+
+    ["s-orient", "s-climate", "s-winh", "s-wwr"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcSolar);
+      document.getElementById(id).addEventListener("change", calcSolar);
+    });
+
+    // 4. UNIT CONVERTER & CONCRETE ESTIMATOR
+    function updateAreaFromSqm(sqm, skip) {
+      if (isNaN(sqm)) return;
+      if (skip !== "sqm") document.getElementById("u-sqm").value = +(sqm.toFixed(2));
+      if (skip !== "donum") document.getElementById("u-donum").value = +(sqm / 2500).toFixed(4);
+      if (skip !== "sqft") document.getElementById("u-sqft").value = +(sqm * 10.7639).toFixed(2);
+      if (skip !== "ha") document.getElementById("u-ha").value = +(sqm / 10000).toFixed(4);
+    }
+    document.getElementById("u-sqm").addEventListener("input", (e) => updateAreaFromSqm(parseFloat(e.target.value), "sqm"));
+    document.getElementById("u-donum").addEventListener("input", (e) => updateAreaFromSqm(parseFloat(e.target.value) * 2500, "donum"));
+    document.getElementById("u-sqft").addEventListener("input", (e) => updateAreaFromSqm(parseFloat(e.target.value) / 10.7639, "sqft"));
+    document.getElementById("u-ha").addEventListener("input", (e) => updateAreaFromSqm(parseFloat(e.target.value) * 10000, "ha"));
+
+    function updateLenFromM(m, skip) {
+      if (isNaN(m)) return;
+      if (skip !== "m") document.getElementById("l-m").value = +m.toFixed(4);
+      if (skip !== "cm") document.getElementById("l-cm").value = +(m * 100).toFixed(2);
+      if (skip !== "mm") document.getElementById("l-mm").value = +(m * 1000).toFixed(1);
+      if (skip !== "ft") document.getElementById("l-ft").value = +(m * 3.28084).toFixed(3);
+    }
+    document.getElementById("l-m").addEventListener("input", (e) => updateLenFromM(parseFloat(e.target.value), "m"));
+    document.getElementById("l-cm").addEventListener("input", (e) => updateLenFromM(parseFloat(e.target.value) / 100, "cm"));
+    document.getElementById("l-mm").addEventListener("input", (e) => updateLenFromM(parseFloat(e.target.value) / 1000, "mm"));
+    document.getElementById("l-ft").addEventListener("input", (e) => updateLenFromM(parseFloat(e.target.value) / 3.28084, "ft"));
+
+    function calcConcrete() {
+      const L = Math.max(0, Number(document.getElementById("q-len").value) || 0);
+      const W = Math.max(0, Number(document.getElementById("q-wid").value) || 0);
+      const H = Math.max(0, Number(document.getElementById("q-thk").value) || 0);
+      const cnt = Math.max(1, Number(document.getElementById("q-cnt").value) || 1);
+      const netVol = L * W * H * cnt;
+      const orderVol = netVol * 1.05;
+      const cementBags = Math.ceil((orderVol * 350) / 50);
+      const steelKg = Math.round(orderVol * 95);
+      const trucks = Math.max(1, Math.ceil(orderVol / 9));
+
+      document.getElementById("q-out-vol").textContent = `${orderVol.toFixed(2)} m³`;
+      const lang = getLang();
+      document.getElementById("q-out-net").textContent = (lang === "ku" ? "قەبارەی خالص: " : lang === "ar" ? "الحجم الصافي: " : "Net volume: ") + `${netVol.toFixed(2)} m³`;
+      const lCement = lang === "ku" ? "کیسی چیمەنتۆ (50 کگم)" : lang === "ar" ? "أكياس أسمنت (50 كغم)" : "Cement Bags (50 kg, C30 ref.)";
+      const lSteel = lang === "ku" ? "شیشی خەمڵێندراو (کگم)" : lang === "ar" ? "حديد تسليح تقديري (كغم)" : "Approx. Rebar Steel (~95 kg/m³)";
+      const lTruck = lang === "ku" ? "خەباتەی ڕێدی-میکس (9 m³)" : lang === "ar" ? "سيارات خلاطة خرسانة (9 م³)" : "Mixer Trucks (~9 m³ capacity)";
+      document.getElementById("q-out-list").innerHTML = `
+        <li><span>${lCement}</span><strong>${cementBags.toLocaleString()}</strong></li>
+        <li><span>${lSteel}</span><strong>${steelKg.toLocaleString()} kg</strong></li>
+        <li><span>${lTruck}</span><strong>${trucks}</strong></li>
+      `;
+    }
+    ["q-len", "q-wid", "q-thk", "q-cnt"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcConcrete);
+    });
+
+    // Shared Nav & Footer Chrome
+    (function initChrome() {
+      const menuBtn = document.getElementById("nav-menu-btn");
+      const backdrop = document.getElementById("nav-dialog-backdrop");
+      const closeBtn = document.getElementById("nav-dialog-close");
+      function openMenu() { backdrop.hidden = false; requestAnimationFrame(() => backdrop.classList.add("is-open")); menuBtn.setAttribute("aria-expanded", "true"); closeBtn.focus(); }
+      function closeMenu() { backdrop.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); setTimeout(() => { backdrop.hidden = true; }, 190); menuBtn.focus(); }
+      menuBtn.addEventListener("click", () => backdrop.hidden ? openMenu() : closeMenu());
+      closeBtn.addEventListener("click", closeMenu);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeMenu(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !backdrop.hidden) closeMenu(); });
+
+      const statusEl = document.getElementById("footer-status");
+      document.getElementById("footer-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("footer-email").value.trim();
+        const c = window.DIWAN_I18N?.CHROME?.[getLang()];
+        statusEl.textContent = email && email.includes("@")
+          ? (c?.newsletterSuccess || "Subscribed {email}.").replace("{email}", email)
+          : (c?.newsletterInvalid || "Please enter a valid email address.");
+        if (email && email.includes("@")) e.target.reset();
+      });
+      document.querySelectorAll("[data-copy-email]").forEach((btn) => btn.addEventListener("click", () => {
+        const c = window.DIWAN_I18N?.CHROME?.[getLang()];
+        navigator.clipboard?.writeText(btn.dataset.copyEmail).catch(() => {});
+        statusEl.textContent = (c?.copiedEmail || "Copied {email}.").replace("{email}", btn.dataset.copyEmail);
+      }));
+    })();
+
+    window.addEventListener("diwan:langchange", applyTranslations);
+    applyTranslations();
+  </script>
+</body>
+</html>

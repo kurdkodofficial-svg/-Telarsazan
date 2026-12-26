@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "StudioProfile": {
+      "title": "StudioProfile",
+      "description": "Public branding, identity, logo, and multilingual bio for an architect client's portfolio.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "Firebase Auth UID of the studio owner." },
+        "studioNameEn": { "type": "string", "maxLength": 80, "description": "Studio name in English." },
+        "studioNameKu": { "type": "string", "maxLength": 80, "description": "Studio name in Central Kurdish." },
+        "studioNameAr": { "type": "string", "maxLength": 80, "description": "Studio name in Arabic." },
+        "wordmarkEn": { "type": "string", "maxLength": 24, "description": "Short footer wordmark in English." },
+        "wordmarkKu": { "type": "string", "maxLength": 24, "description": "Short footer wordmark in Kurdish." },
+        "wordmarkAr": { "type": "string", "maxLength": 24, "description": "Short footer wordmark in Arabic." },
+        "architectNameEn": { "type": "string", "maxLength": 80, "description": "Principal architect name in English." },
+        "architectNameKu": { "type": "string", "maxLength": 80, "description": "Principal architect name in Kurdish." },
+        "architectNameAr": { "type": "string", "maxLength": 80, "description": "Principal architect name in Arabic." },
+        "logoUrl": { "type": "string", "maxLength": 180000, "description": "HTTPS URL or compact compressed data URL for the studio logo." },
+        "heroHeadlineEn": { "type": "string", "maxLength": 600, "description": "Hero headline in English." },
+        "heroHeadlineKu": { "type": "string", "maxLength": 600, "description": "Hero headline in Kurdish." },
+        "heroHeadlineAr": { "type": "string", "maxLength": 600, "description": "Hero headline in Arabic." },
+        "aboutBioEn": { "type": "string", "maxLength": 1200, "description": "Studio biography in English." },
+        "aboutBioKu": { "type": "string", "maxLength": 1200, "description": "Studio biography in Kurdish." },
+        "aboutBioAr": { "type": "string", "maxLength": 1200, "description": "Studio biography in Arabic." },
+        "regionEn": { "type": "string", "maxLength": 80, "description": "City / region in English." },
+        "regionKu": { "type": "string", "maxLength": 80, "description": "City / region in Kurdish." },
+        "regionAr": { "type": "string", "maxLength": 80, "description": "City / region in Arabic." },
+        "publicEmail": { "type": "string", "maxLength": 120, "description": "Public studio contact email." },
+        "instagramHandle": { "type": "string", "maxLength": 80, "description": "Public Instagram handle." },
+        "licenseNumber": { "type": "string", "maxLength": 60, "description": "Syndicate or engineering registration license number." },
+        "yearsExperience": { "type": "string", "maxLength": 24, "description": "Years of architectural/engineering practice." },
+        "completedAreaSqm": { "type": "string", "maxLength": 40, "description": "Cumulative built-up area completed in m²." },
+        "teamSize": { "type": "string", "maxLength": 24, "description": "Number of architects and engineers on staff." },
+        "certifications": { "type": "string", "maxLength": 300, "description": "Accreditations and engineering memberships." },
+        "isPublished": { "type": "boolean", "description": "Whether the portfolio is publicly visible." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["ownerId", "studioNameEn", "isPublished", "createdAt", "updatedAt"]
+    },
+    "StudioProject": {
+      "title": "StudioProject",
+      "description": "Individual architectural commission or portfolio project belonging to a studio.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "Owner UID matching parent studio." },
+        "titleEn": { "type": "string", "maxLength": 100, "description": "Project title in English." },
+        "titleKu": { "type": "string", "maxLength": 100, "description": "Project title in Kurdish." },
+        "titleAr": { "type": "string", "maxLength": 100, "description": "Project title in Arabic." },
+        "category": { "type": "string", "enum": ["Residential", "Hospitality", "Heritage", "Cultural"], "description": "Commission category." },
+        "typologyEn": { "type": "string", "maxLength": 80, "description": "Typology label in English." },
+        "typologyKu": { "type": "string", "maxLength": 80, "description": "Typology label in Kurdish." },
+        "typologyAr": { "type": "string", "maxLength": 80, "description": "Typology label in Arabic." },
+        "locationEn": { "type": "string", "maxLength": 80, "description": "Location in English." },
+        "locationKu": { "type": "string", "maxLength": 80, "description": "Location in Kurdish." },
+        "locationAr": { "type": "string", "maxLength": 80, "description": "Location in Arabic." },
+        "year": { "type": "string", "maxLength": 12, "description": "Completion year." },
+        "descriptionEn": { "type": "string", "maxLength": 1000, "description": "Description in English." },
+        "descriptionKu": { "type": "string", "maxLength": 1000, "description": "Description in Kurdish." },
+        "descriptionAr": { "type": "string", "maxLength": 1000, "description": "Description in Arabic." },
+        "projectStatus": { "type": "string", "enum": ["", "Concept", "Schematic", "Construction", "Completed"], "description": "Current delivery phase of the building." },
+        "areaSqm": { "type": "string", "maxLength": 32, "description": "Gross built-up area in square meters." },
+        "structuralSystem": { "type": "string", "maxLength": 120, "description": "Primary structural engineering system." },
+        "leadEngineer": { "type": "string", "maxLength": 100, "description": "Lead structural or project engineer." },
+        "clientName": { "type": "string", "maxLength": 100, "description": "Commissioning client or developer." },
+        "floorplanUrl": { "type": "string", "maxLength": 260000, "description": "Blueprint or floorplan image URL or compressed data URL." },
+        "imageUrl": { "type": "string", "maxLength": 350000, "description": "Cover photo URL or compressed JPEG data URL." },
+        "sortOrder": { "type": "number", "description": "Display ordering index (0-999)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["ownerId", "titleEn", "category", "imageUrl", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "CommissionInquiry": {
+      "title": "CommissionInquiry",
+      "description": "Private client commission inquiry submitted from the portfolio contact form.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "maxLength": 100, "description": "Prospective client name." },
+        "clientEmail": { "type": "string", "maxLength": 120, "description": "Prospective client email." },
+        "location": { "type": "string", "maxLength": 120, "description": "Site location." },
+        "scope": { "type": "string", "maxLength": 80, "description": "Selected project typology." },
+        "budget": { "type": "string", "maxLength": 60, "description": "Estimated budget band." },
+        "notes": { "type": "string", "maxLength": 1500, "description": "Spatial brief notes." },
+        "status": { "type": "string", "enum": ["new", "reviewed", "archived"], "description": "Inquiry review state." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server submission timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["clientName", "clientEmail", "location", "notes", "status", "createdAt", "updatedAt"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Points the default public homepage to a published studio profile.",
+      "type": "object",
+      "properties": {
+        "studioId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "ID of the published featured studio." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["studioId", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/studios/{ownerId}": {
+      "schema": { "$ref": "#/entities/StudioProfile" },
+      "description": "Studio branding, logo, and trilingual identity documents keyed by owner UID."
+    },
+    "/studios/{ownerId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/StudioProject" },
+      "description": "Subcollection of portfolio projects and uploaded photography for each studio."
+    },
+    "/studios/{ownerId}/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/CommissionInquiry" },
+      "description": "Private client inquiry submissions scoped strictly to the studio owner."
+    },
+    "/site/{docId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Global site showcase pointer (docId: showcase), writable only by admins."
+    }
+  }
+}

@@ -1,0 +1,280 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(ownerId) {
+      return isSignedIn() && request.auth.uid == ownerId;
+    }
+
+    function isVerifiedOwner(ownerId) {
+      return isVerified() && request.auth.uid == ownerId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'kurdkodofficial@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOptionalStr(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isSafeImageUrl(url, maxLen) {
+      return url is string && url.size() <= maxLen && (
+        url == '' ||
+        url.matches('^https://.*') ||
+        url.matches('^http://.*') ||
+        url.matches('^data:image/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$')
+      );
+    }
+
+    function isValidStudio(data, expectedOwnerId) {
+      return data.keys().hasAll(['ownerId', 'studioNameEn', 'isPublished', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'studioNameEn', 'studioNameKu', 'studioNameAr',
+          'wordmarkEn', 'wordmarkKu', 'wordmarkAr',
+          'architectNameEn', 'architectNameKu', 'architectNameAr',
+          'logoUrl',
+          'heroHeadlineEn', 'heroHeadlineKu', 'heroHeadlineAr',
+          'aboutBioEn', 'aboutBioKu', 'aboutBioAr',
+          'regionEn', 'regionKu', 'regionAr',
+          'publicEmail', 'instagramHandle',
+          'licenseNumber', 'yearsExperience', 'completedAreaSqm', 'teamSize', 'certifications',
+          'isPublished', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == expectedOwnerId && isValidId(data.ownerId)
+        && data.studioNameEn is string && data.studioNameEn.size() >= 1 && data.studioNameEn.size() <= 80
+        && isOptionalStr(data, 'studioNameKu', 80)
+        && isOptionalStr(data, 'studioNameAr', 80)
+        && isOptionalStr(data, 'wordmarkEn', 24)
+        && isOptionalStr(data, 'wordmarkKu', 24)
+        && isOptionalStr(data, 'wordmarkAr', 24)
+        && isOptionalStr(data, 'architectNameEn', 80)
+        && isOptionalStr(data, 'architectNameKu', 80)
+        && isOptionalStr(data, 'architectNameAr', 80)
+        && (!('logoUrl' in data) || isSafeImageUrl(data.logoUrl, 180000))
+        && isOptionalStr(data, 'heroHeadlineEn', 600)
+        && isOptionalStr(data, 'heroHeadlineKu', 600)
+        && isOptionalStr(data, 'heroHeadlineAr', 600)
+        && isOptionalStr(data, 'aboutBioEn', 1200)
+        && isOptionalStr(data, 'aboutBioKu', 1200)
+        && isOptionalStr(data, 'aboutBioAr', 1200)
+        && isOptionalStr(data, 'regionEn', 80)
+        && isOptionalStr(data, 'regionKu', 80)
+        && isOptionalStr(data, 'regionAr', 80)
+        && isOptionalStr(data, 'publicEmail', 120)
+        && isOptionalStr(data, 'instagramHandle', 80)
+        && isOptionalStr(data, 'licenseNumber', 60)
+        && isOptionalStr(data, 'yearsExperience', 24)
+        && isOptionalStr(data, 'completedAreaSqm', 40)
+        && isOptionalStr(data, 'teamSize', 24)
+        && isOptionalStr(data, 'certifications', 300)
+        && data.isPublished is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data, expectedOwnerId) {
+      return data.keys().hasAll(['ownerId', 'titleEn', 'category', 'imageUrl', 'sortOrder', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'titleEn', 'titleKu', 'titleAr',
+          'category',
+          'typologyEn', 'typologyKu', 'typologyAr',
+          'locationEn', 'locationKu', 'locationAr',
+          'year',
+          'descriptionEn', 'descriptionKu', 'descriptionAr',
+          'projectStatus', 'areaSqm', 'structuralSystem', 'leadEngineer', 'clientName', 'floorplanUrl',
+          'imageUrl', 'sortOrder', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == expectedOwnerId && isValidId(data.ownerId)
+        && data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 100
+        && isOptionalStr(data, 'titleKu', 100)
+        && isOptionalStr(data, 'titleAr', 100)
+        && data.category is string && data.category in ['Residential', 'Hospitality', 'Heritage', 'Cultural']
+        && isOptionalStr(data, 'typologyEn', 80)
+        && isOptionalStr(data, 'typologyKu', 80)
+        && isOptionalStr(data, 'typologyAr', 80)
+        && isOptionalStr(data, 'locationEn', 80)
+        && isOptionalStr(data, 'locationKu', 80)
+        && isOptionalStr(data, 'locationAr', 80)
+        && isOptionalStr(data, 'year', 12)
+        && isOptionalStr(data, 'descriptionEn', 1000)
+        && isOptionalStr(data, 'descriptionKu', 1000)
+        && isOptionalStr(data, 'descriptionAr', 1000)
+        && (!('projectStatus' in data) || (data.projectStatus is string && data.projectStatus in ['', 'Concept', 'Schematic', 'Construction', 'Completed']))
+        && isOptionalStr(data, 'areaSqm', 32)
+        && isOptionalStr(data, 'structuralSystem', 120)
+        && isOptionalStr(data, 'leadEngineer', 100)
+        && isOptionalStr(data, 'clientName', 100)
+        && (!('floorplanUrl' in data) || isSafeImageUrl(data.floorplanUrl, 260000))
+        && isSafeImageUrl(data.imageUrl, 350000)
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 999
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['clientName', 'clientEmail', 'location', 'notes', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'clientName', 'clientEmail', 'location', 'scope', 'budget', 'notes',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 100
+        && data.clientEmail is string && data.clientEmail.size() >= 3 && data.clientEmail.size() <= 120
+        && data.location is string && data.location.size() >= 1 && data.location.size() <= 120
+        && isOptionalStr(data, 'scope', 80)
+        && isOptionalStr(data, 'budget', 60)
+        && data.notes is string && data.notes.size() >= 1 && data.notes.size() <= 1500
+        && data.status is string && data.status in ['new', 'reviewed', 'archived']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll(['studioId', 'updatedAt'])
+        && data.keys().hasOnly(['studioId', 'updatedAt'])
+        && data.studioId is string && isValidId(data.studioId)
+        && data.updatedAt is timestamp;
+    }
+
+    // Admin registry (managed server/console-side only)
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isOwner(uid);
+      allow list, create, update, delete: if false;
+    }
+
+    // Featured showcase pointer (public read, admin-only write)
+    match /site/{docId} {
+      allow get: if isValidId(docId) && docId == 'showcase';
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(docId) && docId == 'showcase'
+        && isValidSiteConfig(incoming())
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/studios/$(incoming().studioId))
+        && get(/databases/$(database)/documents/studios/$(incoming().studioId)).data.isPublished == true;
+      allow update: if isValidSiteConfig(incoming()) && isAdmin() && isValidId(docId) && docId == 'showcase'
+        && incoming().diff(existing()).affectedKeys().hasOnly(['studioId', 'updatedAt'])
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/studios/$(incoming().studioId))
+        && get(/databases/$(database)/documents/studios/$(incoming().studioId)).data.isPublished == true;
+      allow delete: if isAdmin() && isValidId(docId) && docId == 'showcase';
+    }
+
+    // Client Studio Profiles
+    match /studios/{ownerId} {
+      allow get: if isValidId(ownerId) && (
+        existing().isPublished == true || isOwner(ownerId) || isAdmin()
+      );
+      allow list: if isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedOwner(ownerId) && isValidId(ownerId)
+        && isValidStudio(incoming(), ownerId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidStudio(incoming(), existing().ownerId)
+        && isValidId(ownerId)
+        && (isVerifiedOwner(ownerId) || isAdmin())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'studioNameEn', 'studioNameKu', 'studioNameAr',
+          'wordmarkEn', 'wordmarkKu', 'wordmarkAr',
+          'architectNameEn', 'architectNameKu', 'architectNameAr',
+          'logoUrl',
+          'heroHeadlineEn', 'heroHeadlineKu', 'heroHeadlineAr',
+          'aboutBioEn', 'aboutBioKu', 'aboutBioAr',
+          'regionEn', 'regionKu', 'regionAr',
+          'publicEmail', 'instagramHandle',
+          'licenseNumber', 'yearsExperience', 'completedAreaSqm', 'teamSize', 'certifications',
+          'isPublished', 'updatedAt'
+        ]);
+      allow delete: if isValidId(ownerId) && (isVerifiedOwner(ownerId) || isAdmin());
+
+      // Projects Subcollection (Master Gate checks parent studio)
+      match /projects/{projectId} {
+        allow get: if isValidId(ownerId) && isValidId(projectId) && (
+          isOwner(ownerId) || isAdmin() || (
+            exists(/databases/$(database)/documents/studios/$(ownerId))
+            && get(/databases/$(database)/documents/studios/$(ownerId)).data.isPublished == true
+          )
+        );
+        allow list: if isValidId(ownerId) && (
+          isOwner(ownerId) || isAdmin() || (
+            exists(/databases/$(database)/documents/studios/$(ownerId))
+            && get(/databases/$(database)/documents/studios/$(ownerId)).data.isPublished == true
+          )
+        );
+        allow create: if isVerifiedOwner(ownerId) && isValidId(ownerId) && isValidId(projectId)
+          && isValidProject(incoming(), ownerId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/studios/$(ownerId));
+        allow update: if isValidProject(incoming(), existing().ownerId)
+          && isValidId(ownerId) && isValidId(projectId)
+          && (isVerifiedOwner(ownerId) || isAdmin())
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'titleEn', 'titleKu', 'titleAr',
+            'category',
+            'typologyEn', 'typologyKu', 'typologyAr',
+            'locationEn', 'locationKu', 'locationAr',
+            'year',
+            'descriptionEn', 'descriptionKu', 'descriptionAr',
+            'projectStatus', 'areaSqm', 'structuralSystem', 'leadEngineer', 'clientName', 'floorplanUrl',
+            'imageUrl', 'sortOrder', 'updatedAt'
+          ])
+          && exists(/databases/$(database)/documents/studios/$(ownerId));
+        allow delete: if isValidId(ownerId) && isValidId(projectId) && (isVerifiedOwner(ownerId) || isAdmin());
+      }
+
+      // Inquiries Subcollection (PII strictly private to studio owner & admin)
+      match /inquiries/{inquiryId} {
+        allow get: if isValidId(ownerId) && isValidId(inquiryId) && (isOwner(ownerId) || isAdmin());
+        allow list: if isValidId(ownerId) && (isOwner(ownerId) || isAdmin());
+        allow create: if isValidId(ownerId) && isValidId(inquiryId)
+          && isValidInquiry(incoming())
+          && incoming().status == 'new'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/studios/$(ownerId))
+          && get(/databases/$(database)/documents/studios/$(ownerId)).data.isPublished == true;
+        allow update: if isValidInquiry(incoming())
+          && isValidId(ownerId) && isValidId(inquiryId)
+          && (isVerifiedOwner(ownerId) || isAdmin())
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+        allow delete: if isValidId(ownerId) && isValidId(inquiryId) && (isVerifiedOwner(ownerId) || isAdmin());
+      }
+    }
+  }
+}

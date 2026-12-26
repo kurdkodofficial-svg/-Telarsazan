@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Studio Dashboard — Diwan Atelier</title>
+  <meta name="description" content="Manage your studio name, logo, trilingual bio, portfolio projects, photography, and client inquiries.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./i18n.css">
+  <link rel="stylesheet" href="./dashboard.css">
+  <script src="./i18n.js"></script>
+</head>
+<body>
+  <header class="db-header">
+    <div class="db-header-inner">
+      <a href="./index.html" class="db-brand" id="db-brand-link">Diwan Atelier</a>
+      <div class="db-header-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="ku" aria-pressed="false">کوردی</button>
+          <button type="button" class="lang-btn" data-set-lang="ar" aria-pressed="false">عربي</button>
+        </div>
+        <a href="./index.html" class="db-link-btn" id="db-back-home">Portfolio</a>
+        <button type="button" class="db-link-btn" id="db-signout-btn" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="db-main">
+    <!-- Loading state -->
+    <section id="db-loading" class="db-auth-card" aria-live="polite">
+      <p class="db-auth-desc" id="db-loading-text" style="margin:0;">Loading studio workspace…</p>
+    </section>
+
+    <!-- Signed-out Gate -->
+    <section id="db-auth-view" class="db-auth-card" hidden>
+      <p class="db-auth-kicker" id="txt-auth-kicker">Client Studio Portal</p>
+      <h1 class="db-auth-title" id="txt-auth-title">Customize your architecture portfolio</h1>
+      <p class="db-auth-desc" id="txt-auth-desc">Sign in with Google to update your studio name, upload your logo, describe your work in English, Kurdish, and Arabic, and publish your photography.</p>
+      <button type="button" class="db-btn-primary" id="db-signin-btn">Sign in with Google</button>
+      <p class="db-status is-error" id="db-auth-error" role="alert"></p>
+    </section>
+
+    <!-- Authenticated Workspace -->
+    <div id="db-workspace" hidden>
+      <div class="db-top">
+        <div>
+          <h1 class="db-title" id="txt-ws-title">Studio Dashboard</h1>
+          <p class="db-subtitle" id="db-user-email"></p>
+        </div>
+        <div class="db-top-actions">
+          <button type="button" class="db-link-btn" id="db-copy-link-btn">Copy Share Link</button>
+          <a href="./index.html" class="db-link-btn" id="db-preview-link" target="_self">View Live Portfolio</a>
+          <button type="button" class="db-btn-primary" id="db-set-default-btn" hidden>Set as Homepage</button>
+        </div>
+      </div>
+
+      <div class="db-tabs" role="tablist" aria-label="Dashboard sections">
+        <button type="button" class="db-tab" role="tab" data-tab="identity" aria-selected="true" id="tab-identity">Studio Identity</button>
+        <button type="button" class="db-tab" role="tab" data-tab="projects" aria-selected="false" id="tab-projects">Projects &amp; Photos</button>
+        <button type="button" class="db-tab" role="tab" data-tab="inquiries" aria-selected="false" id="tab-inquiries">Inquiries</button>
+      </div>
+
+      <!-- TAB 1: STUDIO IDENTITY -->
+      <section class="db-panel" id="panel-identity" role="tabpanel" aria-labelledby="tab-identity">
+        <h2 class="db-section-title" id="txt-id-title">Studio Name, Logo &amp; Bio</h2>
+        <p class="db-section-hint" id="txt-id-hint">Changes appear on your live portfolio link immediately after saving.</p>
+
+        <form id="identity-form">
+          <div class="db-field">
+            <span class="db-label" id="lbl-logo">Studio Logo (Upload PNG/JPG/WebP or paste URL)</span>
+            <div class="db-upload-row">
+              <div class="db-logo-preview" id="logo-preview">
+                <span class="db-preview-empty" id="txt-no-logo">No logo</span>
+              </div>
+              <div class="db-upload-controls">
+                <input type="file" id="logo-file-input" accept="image/*" class="db-file-input">
+                <input type="url" id="f-logoUrl" class="db-input" placeholder="https://example.com/logo.png">
+                <div>
+                  <button type="button" class="db-btn-danger" id="clear-logo-btn">Remove Logo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="db-divider">
+
+          <div class="db-grid-3">
+            <div class="db-field">
+              <label for="f-studioNameEn" class="db-label" id="lbl-sn-en">Studio Name (English) *</label>
+              <input id="f-studioNameEn" class="db-input" required maxlength="80" placeholder="Diwan Atelier">
+            </div>
+            <div class="db-field">
+              <label for="f-studioNameKu" class="db-label" id="lbl-sn-ku">ناوی ستۆدیۆ (کوردی)</label>
+              <input id="f-studioNameKu" class="db-input" dir="rtl" maxlength="80" placeholder="ئەتێلیێی دیوان">
+            </div>
+            <div class="db-field">
+              <label for="f-studioNameAr" class="db-label" id="lbl-sn-ar">اسم الاستوديو (العربية)</label>
+              <input id="f-studioNameAr" class="db-input" dir="rtl" maxlength="80" placeholder="أتيليه ديوان">
+            </div>
+          </div>
+
+          <div class="db-grid-3">
+            <div class="db-field">
+              <label for="f-wordmarkEn" class="db-label" id="lbl-wm-en">Footer Wordmark (EN)</label>
+              <input id="f-wordmarkEn" class="db-input" maxlength="24" placeholder="DIWAN">
+            </div>
+            <div class="db-field">
+              <label for="f-wordmarkKu" class="db-label" id="lbl-wm-ku">وشەی فۆتەر (کوردی)</label>
+              <input id="f-wordmarkKu" class="db-input" dir="rtl" maxlength="24" placeholder="دیوان">
+            </div>
+            <div class="db-field">
+              <label for="f-wordmarkAr" class="db-label" id="lbl-wm-ar">شعار التذييل (العربية)</label>
+              <input id="f-wordmarkAr" class="db-input" dir="rtl" maxlength="24" placeholder="ديوان">
+            </div>
+          </div>
+
+          <div class="db-grid-3">
+            <div class="db-field">
+              <label for="f-architectNameEn" class="db-label" id="lbl-an-en">Architect Name (EN)</label>
+              <input id="f-architectNameEn" class="db-input" maxlength="80" placeholder="Lanya Kareem">
+            </div>
+            <div class="db-field">
+              <label for="f-architectNameKu" class="db-label" id="lbl-an-ku">ناوی تەلارساز (کوردی)</label>
+              <input id="f-architectNameKu" class="db-input" dir="rtl" maxlength="80" placeholder="لانیا کەریم">
+            </div>
+            <div class="db-field">
+              <label for="f-architectNameAr" class="db-label" id="lbl-an-ar">اسم المعماري (العربية)</label>
+              <input id="f-architectNameAr" class="db-input" dir="rtl" maxlength="80" placeholder="لانيا كريم">
+            </div>
+          </div>
+
+          <div class="db-grid-3">
+            <div class="db-field">
+              <label for="f-regionEn" class="db-label" id="lbl-rg-en">City / Region (EN)</label>
+              <input id="f-regionEn" class="db-input" maxlength="80" placeholder="Erbil & Dubai">
+            </div>
+            <div class="db-field">
+              <label for="f-regionKu" class="db-label" id="lbl-rg-ku">شار / ناوچە (کوردی)</label>
+              <input id="f-regionKu" class="db-input" dir="rtl" maxlength="80" placeholder="هەولێر و دوبەی">
+            </div>
+            <div class="db-field">
+              <label for="f-regionAr" class="db-label" id="lbl-rg-ar">المدينة / المنطقة (العربية)</label>
+              <input id="f-regionAr" class="db-input" dir="rtl" maxlength="80" placeholder="أربيل ودبي">
+            </div>
+          </div>
+
+          <div class="db-grid-2">
+            <div class="db-field">
+              <label for="f-publicEmail" class="db-label" id="lbl-pub-email">Public Contact Email</label>
+              <input id="f-publicEmail" type="email" class="db-input" maxlength="120" placeholder="hello@yourstudio.com">
+            </div>
+            <div class="db-field">
+              <label for="f-instagramHandle" class="db-label" id="lbl-ig">Instagram Handle</label>
+              <input id="f-instagramHandle" class="db-input" maxlength="80" placeholder="@your.studio">
+            </div>
+          </div>
+
+          <hr class="db-divider">
+          <h3 class="db-section-title" style="font-size:15px;margin-bottom:14px;" id="txt-creds-heading">Engineering Credentials &amp; Practice Scale</h3>
+
+          <div class="db-grid-2">
+            <div class="db-field">
+              <label for="f-licenseNumber" class="db-label" id="lbl-lic">Engineering License / Syndicate No.</label>
+              <input id="f-licenseNumber" class="db-input" maxlength="60" placeholder="KEU-4821 / RIBA-902">
+            </div>
+            <div class="db-field">
+              <label for="f-yearsExperience" class="db-label" id="lbl-yrs">Years of Practice</label>
+              <input id="f-yearsExperience" class="db-input" maxlength="24" placeholder="14+ Years">
+            </div>
+          </div>
+
+          <div class="db-grid-2">
+            <div class="db-field">
+              <label for="f-completedAreaSqm" class="db-label" id="lbl-comp-area">Completed Built Area (m²)</label>
+              <input id="f-completedAreaSqm" class="db-input" maxlength="40" placeholder="42,000 m²">
+            </div>
+            <div class="db-field">
+              <label for="f-teamSize" class="db-label" id="lbl-team">Engineers &amp; Architects</label>
+              <input id="f-teamSize" class="db-input" maxlength="24" placeholder="18 Specialists">
+            </div>
+          </div>
+
+          <div class="db-field">
+            <label for="f-certifications" class="db-label" id="lbl-certs">Certifications &amp; Memberships</label>
+            <input id="f-certifications" class="db-input" maxlength="300" placeholder="Kurdistan Engineers Union, LEED AP, ISO 19650 BIM">
+          </div>
+
+          <hr class="db-divider">
+          <h3 class="db-section-title" style="font-size:15px;margin-bottom:14px;" id="txt-creds-heading">Engineering Credentials &amp; Practice Scale</h3>
+
+          <div class="db-grid-2">
+            <div class="db-field">
+              <label for="f-licenseNumber" class="db-label" id="lbl-lic">Engineering License / Syndicate No.</label>
+              <input id="f-licenseNumber" class="db-input" maxlength="60" placeholder="KEU-4821 / RIBA-902">
+            </div>
+            <div class="db-field">
+              <label for="f-yearsExperience" class="db-label" id="lbl-yrs">Years of Practice</label>
+              <input id="f-yearsExperience" class="db-input" maxlength="24" placeholder="14+ Years">
+            </div>
+          </div>
+
+          <div class="db-grid-2">
+            <div class="db-field">
+              <label for="f-completedAreaSqm" class="db-label" id="lbl-comp-area">Completed Built Area (m²)</label>
+              <input id="f-completedAreaSqm" class="db-input" maxlength="40" placeholder="42,000 m²">
+            </div>
+            <div class="db-field">
+              <label for="f-teamSize" class="db-label" id="lbl-team">Engineers &amp; Architects</label>
+              <input id="f-teamSize" class="db-input" maxlength="24" placeholder="18 Specialists">
+            </div>
+          </div>
+
+          <div class="db-field">
+            <label for="f-certifications" class="db-label" id="lbl-certs">Certifications &amp; Memberships</label>
+            <input id="f-certifications" class="db-input" maxlength="300" placeholder="Kurdistan Engineers Union, LEED AP, ISO 19650 BIM">
+          </div>
+
+          <hr class="db-divider">
+
+          <div class="db-grid-3">
+            <div class="db-field">
+              <label for="f-heroHeadlineEn" class="db-label" id="lbl-hero-en">Hero Statement (EN)</label>
+              <textarea id="f-heroHeadlineEn" class="db-textarea" maxlength="600"></textarea>
+            </div>
+            <div class="db-field">
+              <label for="f-heroHeadlineKu" class="db-label" id="lbl-hero-ku">وتەی سەرەکی (کوردی)</label>
+              <textarea id="f-heroHeadlineKu" class="db-textarea" dir="rtl" maxlength="600"></textarea>
+            </div>
+            <div class="db-field">
+              <label for="f-heroHeadlineAr" class="db-label" id="lbl-hero-ar">النص الرئيسي (العربية)</label>
+              <textarea id="f-heroHeadlineAr" class="db-textarea" dir="rtl" maxlength="600"></textarea>
+            </div>
+          </div>
+
+          <div class="db-grid-3">
+            <div class="db-field">
+              <label for="f-aboutBioEn" class="db-label" id="lbl-bio-en">About Bio (EN)</label>
+              <textarea id="f-aboutBioEn" class="db-textarea" maxlength="1200"></textarea>
+            </div>
+            <div class="db-field">
+              <label for="f-aboutBioKu" class="db-label" id="lbl-bio-ku">دەربارەی ستۆدیۆ (کوردی)</label>
+              <textarea id="f-aboutBioKu" class="db-textarea" dir="rtl" maxlength="1200"></textarea>
+            </div>
+            <div class="db-field">
+              <label for="f-aboutBioAr" class="db-label" id="lbl-bio-ar">نبذة عن الاستوديو (العربية)</label>
+              <textarea id="f-aboutBioAr" class="db-textarea" dir="rtl" maxlength="1200"></textarea>
+            </div>
+          </div>
+
+          <div class="db-toggle-row">
+            <div>
+              <strong id="lbl-publish">Publish Portfolio Publicly</strong>
+              <p class="db-section-hint" style="margin:2px 0 0;" id="txt-publish-hint">When enabled, anyone with your portfolio link can view your brand and projects.</p>
+            </div>
+            <input type="checkbox" id="f-isPublished" class="db-checkbox" checked>
+          </div>
+
+          <button type="submit" class="db-btn-primary" id="save-identity-btn">Save Studio Identity</button>
+          <p class="db-status" id="identity-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- TAB 2: PROJECTS & PHOTOS -->
+      <section class="db-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
+        <h2 class="db-section-title" id="txt-proj-form-title">Add or Edit a Project</h2>
+        <p class="db-section-hint" id="txt-proj-hint">Save your studio identity first, then upload photos and describe your commissions here.</p>
+
+        <form id="project-form">
+          <input type="hidden" id="p-id">
+
+          <div class="db-field">
+            <span class="db-label" id="lbl-proj-photo">Project Cover Photo * (Upload from device or paste HTTPS URL)</span>
+            <div class="db-upload-row">
+              <div class="db-cover-preview" id="cover-preview">
+                <span class="db-preview-empty" id="txt-no-cover">No photo</span>
+              </div>
+              <div class="db-upload-controls">
+                <input type="file" id="cover-file-input" accept="image/*" class="db-file-input">
+                <input type="url" id="p-imageUrl" class="db-input" placeholder="https://example.com/project.jpg">
+              </div>
+            </div>
+          </div>
+
+          <div class="db-grid-3">
+            <div class="db-field">
+              <label for="p-titleEn" class="db-label" id="lbl-pt-en">Project Title (EN) *</label>
+              <input id="p-titleEn" class="db-input" required maxlength="100" placeholder="Villa Hewler">
+            </div>
+            <div class="db-field">
+              <label for="p-titleKu" class="db-label" id="lbl-pt-ku">ناوی پڕۆژە (کوردی)</label>
+              <input id="p-titleKu" class="db-input" dir="rtl" maxlength="100" placeholder="ڤێلای هەولێر">
+            </div>
+            <div class="db-field">
+              <label for="p-titleAr" class="db-label" id="lbl-pt-ar">عنوان المشروع (العربية)</label>
+              <input id="p-titleAr" class="db-input" dir="rtl" maxlength="100" placeholder="فيلا أربيل">
+            </div>
+          </div>
+
+          <div class="db-grid-3">
+            <div class="db-field">
+              <label for="p-category" class="db-label" id="lbl-p-cat">Category</label>
+              <select id="p-category" class="db-select">
+                <option value="Residential">Residential</option>
+                <option value="Hospitality">Hospitality</option>
+                <option value="Heritage">Heritage</option>
+                <option value="Cultural">Cultural</option>
+              </select>
+            </div>
+            <div class="db-field">
+              <label for="p-year" class="db-label" id="lbl-p-year">Year</label>
+              <input id="p-year" class="db-input" maxlength="12" placeholder="2026">
+            </div>
+            <div class="db-field">
+              <label for="p-sortOrder" class="db-label" id="lbl-p-order">Display Order</label>
+              <input id="p-sortOrder" type="number" min="0" max="999" value="1" class="db-input">
+            </div>
+          </div>
+
+          <div class="db-grid-3">
+            <div class="db-field">
+              <label for="p-typologyEn" class="db-label">Typology (EN)</label>
+              <input id="p-typologyEn" class="db-input" maxlength="80" placeholder="Private Villa">
+            </div>
+            <div class="db-field">
+              <label for="p-typologyKu" class="db-label">جۆری پڕۆژە (کوردی)</label>
+              <input id="p-typologyKu" class="db-input" dir="rtl" maxlength="80" placeholder="ڤێلای تایبەت">
+            </div>
+            <div class="db-field">
+              <label for="p-typologyAr" class="db-label">النوع (العربية)</label>
+              <input id="p-typologyAr" class="db-input" dir="rtl" maxlength="80" placeholder="فيلا خاصة">
+            </div>
+          </div>
+
+          <div class="db-grid-3">
+            <div class="db-field">
+              <label for="p-locationEn" class="db-label">Location (EN)</label>
+              <input id="p-locationEn" class="db-input" maxlength="80" placeholder="Erbil">
+            </div>
+            <div class="db-field">
+              <label for="p-locationKu" class="db-label">شوێن (کوردی)</label>
+              <input id="p-locationKu" class="db-input" dir="rtl" maxlength="80" placeholder="هەولێر">
+            </div>
+            <div class="db-field">
+              <label for="p-locationAr" class="db-label">الموقع (العربية)</label>
+              <input id="p-locationAr" class="db-input" dir="rtl" maxlength="80" placeholder="أربيل">
+            </div>
+          </div>
+
+          <div class="db-grid-3">
+            <div class="db-field">
+              <label for="p-descriptionEn" class="db-label">Description (EN)</label>
+              <textarea id="p-descriptionEn" class="db-textarea" maxlength="1000"></textarea>
+            </div>
+            <div class="db-field">
+              <label for="p-descriptionKu" class="db-label">باسکردنی کار (کوردی)</label>
+              <textarea id="p-descriptionKu" class="db-textarea" dir="rtl" maxlength="1000"></textarea>
+            </div>
+            <div class="db-field">
+              <label for="p-descriptionAr" class="db-label">وصف المشروع (العربية)</label>
+              <textarea id="p-descriptionAr" class="db-textarea" dir="rtl" maxlength="1000"></textarea>
+            </div>
+          </div>
+
+          <hr class="db-divider">
+          <h3 class="db-section-title" style="font-size:15px;margin-bottom:14px;" id="txt-tech-heading">Technical Building Specifications &amp; Blueprint</h3>
+
+          <div class="db-grid-3">
+            <div class="db-field">
+              <label for="p-projectStatus" class="db-label" id="lbl-p-status">Delivery Status</label>
+              <select id="p-projectStatus" class="db-select">
+                <option value="">—</option>
+                <option value="Concept">Concept</option>
+                <option value="Schematic">Schematic</option>
+                <option value="Construction">Under Construction</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="db-field">
+              <label for="p-areaSqm" class="db-label" id="lbl-p-area">Built-Up Area (m²)</label>
+              <input id="p-areaSqm" class="db-input" maxlength="32" placeholder="1,450 m²">
+            </div>
+            <div class="db-field">
+              <label for="p-structuralSystem" class="db-label" id="lbl-p-struct">Structural System</label>
+              <input id="p-structuralSystem" class="db-input" maxlength="120" placeholder="Post-tensioned Concrete">
+            </div>
+          </div>
+
+          <div class="db-grid-2">
+            <div class="db-field">
+              <label for="p-leadEngineer" class="db-label" id="lbl-p-eng">Lead Architect / Engineer</label>
+              <input id="p-leadEngineer" class="db-input" maxlength="100" placeholder="Eng. Dana Othman">
+            </div>
+            <div class="db-field">
+              <label for="p-clientName" class="db-label" id="lbl-p-client">Client / Developer</label>
+              <input id="p-clientName" class="db-input" maxlength="100" placeholder="Private Commission">
+            </div>
+          </div>
+
+          <div class="db-field">
+            <span class="db-label" id="lbl-proj-bp">Floorplan / Blueprint Drawing (Optional · Upload PNG/JPG/WebP or paste URL)</span>
+            <div class="db-upload-row">
+              <div class="db-cover-preview" id="bp-preview">
+                <span class="db-preview-empty" id="txt-no-bp">No blueprint</span>
+              </div>
+              <div class="db-upload-controls">
+                <input type="file" id="bp-file-input" accept="image/*" class="db-file-input">
+                <input type="url" id="p-floorplanUrl" class="db-input" placeholder="https://example.com/floorplan.png">
+                <div>
+                  <button type="button" class="db-btn-danger" id="clear-bp-btn">Remove Blueprint</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="submit" class="db-btn-primary" id="save-project-btn">Save Project</button>
+            <button type="button" class="db-link-btn" id="reset-project-btn">Clear Form</button>
+          </div>
+          <p class="db-status" id="project-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <hr class="db-divider">
+        <h3 class="db-section-title" id="txt-proj-list-title">Saved Projects</h3>
+        <div id="projects-list"></div>
+      </section>
+
+      <!-- TAB 3: INQUIRIES -->
+      <section class="db-panel" id="panel-inquiries" role="tabpanel" aria-labelledby="tab-inquiries" hidden>
+        <h2 class="db-section-title" id="txt-inq-title">Client Inquiries</h2>
+        <p class="db-section-hint" id="txt-inq-hint">Private messages sent from your portfolio contact page. Only you can see this list.</p>
+        <div id="inquiries-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      compressImageFile,
+      escapeHtml,
+      isSafeImageUrl,
+      fetchStudio,
+      saveStudio,
+      listProjects,
+      saveProject,
+      removeProject,
+      listInquiries,
+      updateInquiryStatus,
+      removeInquiry,
+      setDefaultShowcaseStudio,
+      signInGoogle,
+      logOutGoogle,
+      watchAuth,
+    } from './firebase-client.js';
+
+    const UI = {
+      en: {
+        portfolio: 'Portfolio',
+        signOut: 'Sign Out',
+        loading: 'Loading studio workspace…',
+        authKicker: 'Client Studio Portal',
+        authTitle: 'Customize your architecture portfolio',
+        authDesc: 'Sign in with Google to update your studio name, upload your logo, describe your work in English, Kurdish, and Arabic, and publish your photography.',
+        signIn: 'Sign in with Google',
+        wsTitle: 'Studio Dashboard',
+        copyLink: 'Copy Share Link',
+        preview: 'View Live Portfolio',
+        setDefault: 'Set as Homepage',
+        tabIdentity: 'Studio Identity',
+        tabProjects: 'Projects & Photos',
+        tabInquiries: 'Inquiries',
+        idTitle: 'Studio Name, Logo & Bio',
+        idHint: 'Changes appear on your live portfolio link immediately after saving.',
+        noLogo: 'No logo',
+        noCover: 'No photo',
+        removeLogo: 'Remove Logo',
+        publish: 'Publish Portfolio Publicly',
+        publishHint: 'When enabled, anyone with your portfolio link can view your brand and projects.',
+        saveId: 'Save Studio Identity',
+        projTitle: 'Add or Edit a Project',
+        projHint: 'Save your studio identity first, then upload photos and describe your commissions here.',
+        saveProj: 'Save Project',
+        clearForm: 'Clear Form',
+        savedProjects: 'Saved Projects',
+        noProjects: 'No projects uploaded yet. Use the form above to add your first project.',
+        edit: 'Edit',
+        del: 'Delete',
+        confirmDel: 'Confirm Delete',
+        inqTitle: 'Client Inquiries',
+        inqHint: 'Private messages sent from your portfolio contact page. Only you can see this list.',
+        noInq: 'No inquiries yet.',
+        savedOk: 'Studio identity saved successfully.',
+        projSaved: 'Project saved successfully.',
+        needStudio: 'Please save your Studio Identity first before adding projects.',
+        copied: 'Portfolio link copied to clipboard.',
+        homepageSet: 'This studio is now featured on the default homepage.',
+        compressing: 'Compressing image…',
+        credsHeading: 'Engineering Credentials & Practice Scale',
+        lic: 'Engineering License / Syndicate No.',
+        yrs: 'Years of Practice',
+        compArea: 'Completed Built Area (m²)',
+        team: 'Engineers & Architects',
+        certs: 'Certifications & Memberships',
+        techHeading: 'Technical Building Specifications & Blueprint',
+        pStatus: 'Delivery Status',
+        pArea: 'Built-Up Area (m²)',
+        pStruct: 'Structural System',
+        pEng: 'Lead Architect / Engineer',
+        pClient: 'Client / Developer',
+        projBp: 'Floorplan / Blueprint Drawing (Optional · Upload PNG/JPG/WebP or paste URL)',
+        noBp: 'No blueprint',
+        removeBp: 'Remove Blueprint',
+      },
+      ku: {
+        portfolio: 'پۆرتفۆلیۆ',
+        signOut: 'چوونەدەرەوە',
+        loading: 'بارکردنی داشبۆردی ستۆدیۆ…',
+        authKicker: 'دەروازەی کڕیاری ستۆدیۆ',
+        authTitle: 'پۆرتفۆلیۆی تەلارسازیی خۆت ڕێکبخە',
+        authDesc: 'بە گووگڵ بچۆ ژوورەوە بۆ گۆڕینی ناوی ستۆدیۆ، بارکردنی لۆگۆ، باسکردنی کارەکانت بە ئینگلیزی و کوردی و عەرەبی و دانانی وێنەکانت.',
+        signIn: 'چوونەژوورەوە بە Google',
+        wsTitle: 'داشبۆردی ستۆدیۆ',
+        copyLink: 'کۆپیکردنی لینک',
+        preview: 'بینینی ماڵپەڕ',
+        setDefault: 'دانان وەک پەڕەی سەرەکی',
+        tabIdentity: 'ناسنامەی ستۆدیۆ',
+        tabProjects: 'کار و وێنەکان',
+        tabInquiries: 'داواکارییەکان',
+        idTitle: 'ناوی ستۆدیۆ، لۆگۆ و دەربارە',
+        idHint: 'گۆڕانکارییەکان ڕاستەوخۆ دوای پاشەکەوتکردن لە ماڵپەڕەکەتدا دەردەکەون.',
+        noLogo: 'بێ لۆگۆ',
+        noCover: 'بێ وێنە',
+        removeLogo: 'لابردنی لۆگۆ',
+        publish: 'بڵاوکردنەوەی ماڵپەڕ بۆ هەمووان',
+        publishHint: 'کاتێک چالاکە، هەر کەسێک لینکەکەی هەبێت دەتوانێت ناو و پڕۆژەکانت ببینێت.',
+        saveId: 'پاشەکەوتکردنی ناسنامە',
+        projTitle: 'زیادکردن یان دەستکاریی پڕۆژە',
+        projHint: 'سەرەتا ناسنامەی ستۆدیۆ پاشەکەوت بکە، پاشان وێنە و زانیاریی پڕۆژەکانت لێرە دابنێ.',
+        saveProj: 'پاشەکەوتکردنی پڕۆژە',
+        clearForm: 'پاککردنەوەی فۆرم',
+        savedProjects: 'پڕۆژە پاشەکەوتکراوەکان',
+        noProjects: 'هێشتا هیچ پڕۆژەیەک زیاد نەکراوە. لە فۆرمەکەی سەرەوە یەکەم کار زیاد بکە.',
+        edit: 'دەستکاری',
+        del: 'سڕینەوە',
+        confirmDel: 'دڵنیای؟ بسڕەوە',
+        inqTitle: 'داواکاریی کڕیاران',
+        inqHint: 'پەیامە تایبەتەکان کە لە لاپەڕەی پەیوەندییەوە نێردراون. تەنها خۆت دەیبینیت.',
+        noInq: 'هێشتا هیچ داواکارییەک نییە.',
+        savedOk: 'ناسنامەی ستۆدیۆ بە سەرکەوتوویی پاشەکەوت کرا.',
+        projSaved: 'پڕۆژەکە بە سەرکەوتوویی پاشەکەوت کرا.',
+        needStudio: 'تکایە سەرەتا ناسنامەی ستۆدیۆ پاشەکەوت بکە پێش زیادکردنی پڕۆژە.',
+        copied: 'لینکی پۆرتفۆلیۆ کۆپی کرا.',
+        homepageSet: 'ئەم ستۆدیۆیە وەک پەڕەی سەرەکی دانرا.',
+        compressing: 'خەریکە وێنەکە بچووک و گونجاو دەکرێت…',
+        credsHeading: 'مۆڵەت و زانیاریی ئەندازیاریی ستۆدیۆ',
+        lic: 'ژمارەی مۆڵەتی ئەندازیاری / سەندیکا',
+        yrs: 'ساڵانی ئەزموون',
+        compArea: 'کۆی ڕووبەری جێبەجێکراو (m²)',
+        team: 'ژمارەی ئەندازیار و تەلارسازان',
+        certs: 'بڕوانامە و ئەندامێتی',
+        techHeading: 'زانیاریی تەکنیکیی بینا و نەخشە (بلۆپرینت)',
+        pStatus: 'دۆخی پڕۆژە',
+        pArea: 'ڕووبەری بینا (m²)',
+        pStruct: 'سیستەمی ستڕاکچەر',
+        pEng: 'ئەندازیاری سەرپەرشت',
+        pClient: 'خاوەنکار / کۆمپانیا',
+        projBp: 'نەخشەی ئۆفێر / بلۆپرینت (ئارەزوومەندانە · بارکردنی وێنە یان لینک)',
+        noBp: 'بێ نەخشە',
+        removeBp: 'لابردنی نەخشە',
+      },
+      ar: {
+        portfolio: 'المعرض',
+        signOut: 'تسجيل الخروج',
+        loading: 'جارٍ تحميل لوحة الاستوديو…',
+        authKicker: 'بوابة عملاء الاستوديو',
+        authTitle: 'خصّص ملف أعمالك المعمارية',
+        authDesc: 'سجّل الدخول بحساب Google لتعديل اسم الاستوديو، ورفع الشعار، ووصف أعمالك بالإنجليزية والكردية والعربية، وإضافة صورك.',
+        signIn: 'تسجيل الدخول عبر Google',
+        wsTitle: 'لوحة تحكم الاستوديو',
+        copyLink: 'نسخ رابط المشاركة',
+        preview: 'عرض الموقع المباشر',
+        setDefault: 'تعيين كصفحة رئيسية',
+        tabIdentity: 'هوية الاستوديو',
+        tabProjects: 'الأعمال والصور',
+        tabInquiries: 'الاستفسارات',
+        idTitle: 'اسم الاستوديو والشعار والنبذة',
+        idHint: 'تظهر التغييرات فوراً على رابط موقعك بعد الحفظ.',
+        noLogo: 'لا يوجد شعار',
+        noCover: 'لا توجد صورة',
+        removeLogo: 'إزالة الشعار',
+        publish: 'نشر المعرض للعامة',
+        publishHint: 'عند التفعيل يمكن لأي شخص يملك الرابط مشاهدة هويتك ومشاريعك.',
+        saveId: 'حفظ هوية الاستوديو',
+        projTitle: 'إضافة أو تعديل مشروع',
+        projHint: 'احفظ هوية الاستوديو أولاً، ثم ارفع الصور ووصف المشاريع هنا.',
+        saveProj: 'حفظ المشروع',
+        clearForm: 'تفريغ النموذج',
+        savedProjects: 'المشاريع المحفوظة',
+        noProjects: 'لم تتم إضافة مشاريع بعد. استخدم النموذج أعلاه لإضافة أول مشروع.',
+        edit: 'تعديل',
+        del: 'حذف',
+        confirmDel: 'تأكيد الحذف',
+        inqTitle: 'استفسارات العملاء',
+        inqHint: 'الرسائل الخاصة الواردة من صفحة التواصل. لا يراها سواك.',
+        noInq: 'لا توجد استفسارات بعد.',
+        savedOk: 'تم حفظ هوية الاستوديو بنجاح.',
+        projSaved: 'تم حفظ المشروع بنجاح.',
+        needStudio: 'يرجى حفظ هوية الاستوديو أولاً قبل إضافة المشاريع.',
+        copied: 'تم نسخ رابط المعرض.',
+        homepageSet: 'تم تعيين هذا الاستوديو كصفحة رئيسية افتراضية.',
+        compressing: 'جارٍ ضغط الصورة…',
+        credsHeading: 'التراخيص والبيانات الهندسية للاستوديو',
+        lic: 'رقم الترخيص الهندسي / النقابة',
+        yrs: 'سنوات الخبرة',
+        compArea: 'إجمالي المساحة المنجزة (m²)',
+        team: 'عدد المهندسين والمعماريين',
+        certs: 'الشهادات والعضويات',
+        techHeading: 'المواصفات الهندسية الفنية والمخطط',
+        pStatus: 'حالة التنفيذ',
+        pArea: 'المساحة المبنية (m²)',
+        pStruct: 'النظام الإنشائي',
+        pEng: 'المهندس المسؤول',
+        pClient: 'العميل / المطور',
+        projBp: 'المخطط الهندسي / Floorplan (اختياري · رفع صورة أو رابط)',
+        noBp: 'بدون مخطط',
+        removeBp: 'إزالة المخطط',
+      },
+    };
+
+    const ADMIN_EMAIL = 'kurdkodofficial@gmail.com';
+    let currentUser = null;
+    let studioExists = false;
+    let projectsCache = [];
+    let inquiriesCache = [];
+    let logoValue = '';
+    let coverValue = '';
+    let bpValue = '';
+    let pendingDeleteId = null;
+    let pendingInqDeleteId = null;
+
+    const getLang = () => (window.DIWAN_I18N ? window.DIWAN_I18N.getLang() : 'en');
+    const t = (k) => (UI[getLang()] || UI.en)[k] || UI.en[k] || k;
+
+    function applyDashboardLang() {
+      const map = {
+        'db-back-home': 'portfolio',
+        'db-signout-btn': 'signOut',
+        'db-loading-text': 'loading',
+        'txt-auth-kicker': 'authKicker',
+        'txt-auth-title': 'authTitle',
+        'txt-auth-desc': 'authDesc',
+        'db-signin-btn': 'signIn',
+        'txt-ws-title': 'wsTitle',
+        'db-copy-link-btn': 'copyLink',
+        'db-preview-link': 'preview',
+        'db-set-default-btn': 'setDefault',
+        'tab-identity': 'tabIdentity',
+        'tab-projects': 'tabProjects',
+        'tab-inquiries': 'tabInquiries',
+        'txt-id-title': 'idTitle',
+        'txt-id-hint': 'idHint',
+        'txt-no-logo': 'noLogo',
+        'txt-no-cover': 'noCover',
+        'clear-logo-btn': 'removeLogo',
+        'lbl-publish': 'publish',
+        'txt-publish-hint': 'publishHint',
+        'save-identity-btn': 'saveId',
+        'txt-proj-form-title': 'projTitle',
+        'txt-proj-hint': 'projHint',
+        'save-project-btn': 'saveProj',
+        'reset-project-btn': 'clearForm',
+        'txt-proj-list-title': 'savedProjects',
+        'txt-inq-title': 'inqTitle',
+        'txt-inq-hint': 'inqHint',
+        'txt-creds-heading': 'credsHeading',
+        'lbl-lic': 'lic',
+        'lbl-yrs': 'yrs',
+        'lbl-comp-area': 'compArea',
+        'lbl-team': 'team',
+        'lbl-certs': 'certs',
+        'txt-tech-heading': 'techHeading',
+        'lbl-p-status': 'pStatus',
+        'lbl-p-area': 'pArea',
+        'lbl-p-struct': 'pStruct',
+        'lbl-p-eng': 'pEng',
+        'lbl-p-client': 'pClient',
+        'lbl-proj-bp': 'projBp',
+        'txt-no-bp': 'noBp',
+        'clear-bp-btn': 'removeBp',
+      };
+      Object.entries(map).forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t(key);
+      });
+      renderProjects();
+      renderInquiries();
+    }
+
+    window.addEventListener('diwan:langchange', applyDashboardLang);
+
+    function setStatus(id, msg, isError = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle('is-error', isError);
+    }
+
+    function updateLogoPreview(url) {
+      const box = document.getElementById('logo-preview');
+      const safeUrl = url && isSafeImageUrl(url) ? url : '';
+      logoValue = safeUrl;
+      box.innerHTML = '';
+      if (safeUrl) {
+        const img = document.createElement('img');
+        img.src = safeUrl;
+        img.alt = 'Studio logo';
+        box.appendChild(img);
+      } else {
+        const span = document.createElement('span');
+        span.className = 'db-preview-empty';
+        span.id = 'txt-no-logo';
+        span.textContent = t('noLogo');
+        box.appendChild(span);
+      }
+    }
+
+    function updateCoverPreview(url) {
+      const box = document.getElementById('cover-preview');
+      const safeUrl = url && isSafeImageUrl(url) ? url : '';
+      coverValue = safeUrl;
+      box.innerHTML = '';
+      if (safeUrl) {
+        const img = document.createElement('img');
+        img.src = safeUrl;
+        img.alt = 'Project cover';
+        box.appendChild(img);
+      } else {
+        const span = document.createElement('span');
+        span.className = 'db-preview-empty';
+        span.id = 'txt-no-cover';
+        span.textContent = t('noCover');
+        box.appendChild(span);
+      }
+    }
+
+    function updateBpPreview(url) {
+      const box = document.getElementById('bp-preview');
+      const safeUrl = url && isSafeImageUrl(url) ? url : '';
+      bpValue = safeUrl;
+      box.innerHTML = '';
+      if (safeUrl) {
+        const img = document.createElement('img');
+        img.src = safeUrl;
+        img.alt = 'Floorplan blueprint';
+        img.style.objectFit = 'contain';
+        box.appendChild(img);
+      } else {
+        const span = document.createElement('span');
+        span.className = 'db-preview-empty';
+        span.id = 'txt-no-bp';
+        span.textContent = getLang() === 'ku' ? 'بێ نەخشە' : getLang() === 'ar' ? 'بدون مخطط' : 'No blueprint';
+        box.appendChild(span);
+      }
+    }
+
+    function updateBpPreview(url) {
+      const box = document.getElementById('bp-preview');
+      const safeUrl = url && isSafeImageUrl(url) ? url : '';
+      bpValue = safeUrl;
+      box.innerHTML = '';
+      if (safeUrl) {
+        const img = document.createElement('img');
+        img.src = safeUrl;
+        img.alt = 'Floorplan blueprint';
+        img.style.objectFit = 'contain';
+        box.appendChild(img);
+      } else {
+        const span = document.createElement('span');
+        span.className = 'db-preview-empty';
+        span.id = 'txt-no-bp';
+        span.textContent = getLang() === 'ku' ? 'بێ نەخشە' : getLang() === 'ar' ? 'بدون مخطط' : 'No blueprint';
+        box.appendChild(span);
+      }
+    }
+
+    // Tab switching
+    document.querySelectorAll('.db-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.db-tab').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        document.getElementById('panel-identity').hidden = target !== 'identity';
+        document.getElementById('panel-projects').hidden = target !== 'projects';
+        document.getElementById('panel-inquiries').hidden = target !== 'inquiries';
+      });
+    });
+
+    // File uploads with automatic compression
+    document.getElementById('logo-file-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      setStatus('identity-status', t('compressing'));
+      try {
+        const dataUrl = await compressImageFile(file, { maxDim: 280, quality: 0.85, maxBytes: 150000, preferPng: true });
+        document.getElementById('f-logoUrl').value = '';
+        updateLogoPreview(dataUrl);
+        setStatus('identity-status', '');
+      } catch (err) {
+        setStatus('identity-status', err.message, true);
+      }
+    });
+
+    document.getElementById('f-logoUrl').addEventListener('input', (e) => {
+      updateLogoPreview(e.target.value.trim());
+    });
+
+    document.getElementById('clear-logo-btn').addEventListener('click', () => {
+      document.getElementById('logo-file-input').value = '';
+      document.getElementById('f-logoUrl').value = '';
+      updateLogoPreview('');
+    });
+
+    document.getElementById('cover-file-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      setStatus('project-status', t('compressing'));
+      try {
+        const dataUrl = await compressImageFile(file, { maxDim: 1080, quality: 0.76, maxBytes: 280000 });
+        document.getElementById('p-imageUrl').value = '';
+        updateCoverPreview(dataUrl);
+        setStatus('project-status', '');
+      } catch (err) {
+        setStatus('project-status', err.message, true);
+      }
+    });
+
+    document.getElementById('p-imageUrl').addEventListener('input', (e) => {
+      updateCoverPreview(e.target.value.trim());
+    });
+
+    document.getElementById('bp-file-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      setStatus('project-status', t('compressing'));
+      try {
+        const dataUrl = await compressImageFile(file, { maxDim: 1100, quality: 0.78, maxBytes: 220000, preferPng: true });
+        document.getElementById('p-floorplanUrl').value = '';
+        updateBpPreview(dataUrl);
+        setStatus('project-status', '');
+      } catch (err) {
+        setStatus('project-status', err.message, true);
+      }
+    });
+
+    document.getElementById('p-floorplanUrl').addEventListener('input', (e) => {
+      updateBpPreview(e.target.value.trim());
+    });
+
+    document.getElementById('clear-bp-btn').addEventListener('click', () => {
+      document.getElementById('bp-file-input').value = '';
+      document.getElementById('p-floorplanUrl').value = '';
+      updateBpPreview('');
+    });
+
+    function fillIdentityForm(s) {
+      const fields = [
+        'studioNameEn', 'studioNameKu', 'studioNameAr',
+        'wordmarkEn', 'wordmarkKu', 'wordmarkAr',
+        'architectNameEn', 'architectNameKu', 'architectNameAr',
+        'regionEn', 'regionKu', 'regionAr',
+        'publicEmail', 'instagramHandle',
+        'licenseNumber', 'yearsExperience', 'completedAreaSqm', 'teamSize', 'certifications',
+        'heroHeadlineEn', 'heroHeadlineKu', 'heroHeadlineAr',
+        'aboutBioEn', 'aboutBioKu', 'aboutBioAr',
+      ];
+      fields.forEach((k) => {
+        const el = document.getElementById(`f-${k}`);
+        if (el) el.value = s?.[k] || '';
+      });
+      document.getElementById('f-isPublished').checked = s ? Boolean(s.isPublished) : true;
+      const logo = s?.logoUrl || '';
+      document.getElementById('f-logoUrl').value = logo.startsWith('http') ? logo : '';
+      updateLogoPreview(logo);
+    }
+
+    function readIdentityForm() {
+      const g = (id) => document.getElementById(id).value.trim();
+      return {
+        studioNameEn: g('f-studioNameEn'),
+        studioNameKu: g('f-studioNameKu'),
+        studioNameAr: g('f-studioNameAr'),
+        wordmarkEn: g('f-wordmarkEn'),
+        wordmarkKu: g('f-wordmarkKu'),
+        wordmarkAr: g('f-wordmarkAr'),
+        architectNameEn: g('f-architectNameEn'),
+        architectNameKu: g('f-architectNameKu'),
+        architectNameAr: g('f-architectNameAr'),
+        regionEn: g('f-regionEn'),
+        regionKu: g('f-regionKu'),
+        regionAr: g('f-regionAr'),
+        publicEmail: g('f-publicEmail'),
+        instagramHandle: g('f-instagramHandle'),
+        licenseNumber: g('f-licenseNumber'),
+        yearsExperience: g('f-yearsExperience'),
+        completedAreaSqm: g('f-completedAreaSqm'),
+        teamSize: g('f-teamSize'),
+        certifications: g('f-certifications'),
+        heroHeadlineEn: g('f-heroHeadlineEn'),
+        heroHeadlineKu: g('f-heroHeadlineKu'),
+        heroHeadlineAr: g('f-heroHeadlineAr'),
+        aboutBioEn: g('f-aboutBioEn'),
+        aboutBioKu: g('f-aboutBioKu'),
+        aboutBioAr: g('f-aboutBioAr'),
+        logoUrl: g('f-logoUrl') || logoValue,
+        isPublished: document.getElementById('f-isPublished').checked,
+      };
+    }
+
+    function resetProjectForm() {
+      document.getElementById('project-form').reset();
+      document.getElementById('p-id').value = '';
+      document.getElementById('p-sortOrder').value = String(projectsCache.length + 1);
+      updateCoverPreview('');
+      updateBpPreview('');
+    }
+
+    document.getElementById('reset-project-btn').addEventListener('click', resetProjectForm);
+
+    function renderProjects() {
+      const wrap = document.getElementById('projects-list');
+      if (!wrap) return;
+      if (!projectsCache.length) {
+        wrap.innerHTML = `<div class="db-empty">${t('noProjects')}</div>`;
+        return;
+      }
+      const lang = getLang();
+      wrap.innerHTML = `<div class="db-proj-grid">${projectsCache
+        .map((p) => {
+          const title = (lang === 'ku' ? p.titleKu : lang === 'ar' ? p.titleAr : p.titleEn) || p.titleEn;
+          const desc = (lang === 'ku' ? p.descriptionKu : lang === 'ar' ? p.descriptionAr : p.descriptionEn) || p.descriptionEn || '';
+          const loc = (lang === 'ku' ? p.locationKu : lang === 'ar' ? p.locationAr : p.locationEn) || p.locationEn || '';
+          const isConfirm = pendingDeleteId === p.id;
+          const safeImg = isSafeImageUrl(p.imageUrl) ? (p.imageUrl || '') : '';
+          const meta = [p.category, p.projectStatus, p.areaSqm, loc, p.year].filter(Boolean).join(' · ');
+          return `
+            <article class="db-proj-card">
+              <img src="${escapeHtml(safeImg)}" alt="${escapeHtml(title)}" class="db-proj-img">
+              <div class="db-proj-body">
+                <div class="db-proj-meta">${escapeHtml(meta)}</div>
+                <h4 class="db-proj-title">${escapeHtml(title)}</h4>
+                <p class="db-proj-desc">${escapeHtml(desc)}</p>
+                <div class="db-proj-actions">
+                  <button type="button" class="db-link-btn" style="height:36px;padding:0 14px;font-size:12px;" data-edit-proj="${escapeHtml(p.id)}">${escapeHtml(t('edit'))}</button>
+                  <button type="button" class="db-btn-danger" data-del-proj="${escapeHtml(p.id)}">${escapeHtml(isConfirm ? t('confirmDel') : t('del'))}</button>
+                </div>
+              </div>
+            </article>`;
+        })
+        .join('')}</div>`;
+
+      wrap.querySelectorAll('[data-edit-proj]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = projectsCache.find((x) => x.id === btn.dataset.editProj);
+          if (!p) return;
+          document.getElementById('p-id').value = p.id;
+          ['titleEn', 'titleKu', 'titleAr', 'category', 'year', 'sortOrder', 'typologyEn', 'typologyKu', 'typologyAr', 'locationEn', 'locationKu', 'locationAr', 'descriptionEn', 'descriptionKu', 'descriptionAr', 'projectStatus', 'areaSqm', 'structuralSystem', 'leadEngineer', 'clientName'].forEach((k) => {
+            const el = document.getElementById(`p-${k}`);
+            if (el) el.value = p[k] ?? '';
+          });
+          document.getElementById('p-imageUrl').value = (p.imageUrl || '').startsWith('http') ? p.imageUrl : '';
+          updateCoverPreview(p.imageUrl || '');
+          document.getElementById('p-floorplanUrl').value = (p.floorplanUrl || '').startsWith('http') ? p.floorplanUrl : '';
+          updateBpPreview(p.floorplanUrl || '');
+          document.getElementById('project-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      wrap.querySelectorAll('[data-del-proj]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.delProj;
+          if (pendingDeleteId !== id) {
+            pendingDeleteId = id;
+            renderProjects();
+            return;
+          }
+          pendingDeleteId = null;
+          try {
+            await removeProject(currentUser.uid, id);
+            projectsCache = projectsCache.filter((x) => x.id !== id);
+            renderProjects();
+          } catch (err) {
+            setStatus('project-status', err.message, true);
+          }
+        });
+      });
+    }
+
+    function renderInquiries() {
+      const wrap = document.getElementById('inquiries-list');
+      if (!wrap) return;
+      if (!inquiriesCache.length) {
+        wrap.innerHTML = `<div class="db-empty">${t('noInq')}</div>`;
+        return;
+      }
+      wrap.innerHTML = `<div class="db-inq-list">${inquiriesCache
+        .map((q) => {
+          const isConfirm = pendingInqDeleteId === q.id;
+          const meta = [q.clientEmail, q.location, q.scope, q.budget].filter(Boolean).join(' · ');
+          return `
+            <article class="db-inq-card">
+              <div class="db-inq-head">
+                <h3 class="db-inq-name">${escapeHtml(q.clientName)}</h3>
+                <span class="db-inq-meta">${escapeHtml(meta)}</span>
+              </div>
+              <p class="db-inq-notes">${escapeHtml(q.notes)}</p>
+              <div class="db-inq-foot">
+                <select class="db-select" style="width:auto;min-width:140px;padding:6px 10px;" data-inq-status="${escapeHtml(q.id)}" aria-label="Inquiry status">
+                  <option value="new" ${q.status === 'new' ? 'selected' : ''}>New</option>
+                  <option value="reviewed" ${q.status === 'reviewed' ? 'selected' : ''}>Reviewed</option>
+                  <option value="archived" ${q.status === 'archived' ? 'selected' : ''}>Archived</option>
+                </select>
+                <button type="button" class="db-btn-danger" data-del-inq="${escapeHtml(q.id)}">${escapeHtml(isConfirm ? t('confirmDel') : t('del'))}</button>
+              </div>
+            </article>`;
+        })
+        .join('')}</div>`;
+
+      wrap.querySelectorAll('[data-inq-status]').forEach((sel) => {
+        sel.addEventListener('change', async () => {
+          const id = sel.dataset.inqStatus;
+          try {
+            await updateInquiryStatus(currentUser.uid, id, sel.value);
+            const item = inquiriesCache.find((x) => x.id === id);
+            if (item) item.status = sel.value;
+          } catch (err) {
+            console.error(err);
+          }
+        });
+      });
+
+      wrap.querySelectorAll('[data-del-inq]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.delInq;
+          if (pendingInqDeleteId !== id) {
+            pendingInqDeleteId = id;
+            renderInquiries();
+            return;
+          }
+          pendingInqDeleteId = null;
+          try {
+            await removeInquiry(currentUser.uid, id);
+            inquiriesCache = inquiriesCache.filter((x) => x.id !== id);
+            renderInquiries();
+          } catch (err) {
+            console.error(err);
+          }
+        });
+      });
+    }
+
+    // Form submit handlers
+    document.getElementById('identity-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('save-identity-btn');
+      btn.disabled = true;
+      setStatus('identity-status', '');
+      try {
+        await saveStudio(currentUser.uid, readIdentityForm(), !studioExists);
+        studioExists = true;
+        setStatus('identity-status', t('savedOk'));
+      } catch (err) {
+        setStatus('identity-status', err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('project-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!studioExists) {
+        setStatus('project-status', t('needStudio'), true);
+        return;
+      }
+      const btn = document.getElementById('save-project-btn');
+      btn.disabled = true;
+      setStatus('project-status', '');
+      try {
+        const id = document.getElementById('p-id').value || null;
+        const g = (elId) => document.getElementById(elId).value.trim();
+        await saveProject(currentUser.uid, id, {
+          titleEn: g('p-titleEn'),
+          titleKu: g('p-titleKu'),
+          titleAr: g('p-titleAr'),
+          category: g('p-category'),
+          year: g('p-year'),
+          sortOrder: Number(g('p-sortOrder') || 0),
+          typologyEn: g('p-typologyEn'),
+          typologyKu: g('p-typologyKu'),
+          typologyAr: g('p-typologyAr'),
+          locationEn: g('p-locationEn'),
+          locationKu: g('p-locationKu'),
+          locationAr: g('p-locationAr'),
+          descriptionEn: g('p-descriptionEn'),
+          descriptionKu: g('p-descriptionKu'),
+          descriptionAr: g('p-descriptionAr'),
+          projectStatus: g('p-projectStatus'),
+          areaSqm: g('p-areaSqm'),
+          structuralSystem: g('p-structuralSystem'),
+          leadEngineer: g('p-leadEngineer'),
+          clientName: g('p-clientName'),
+          floorplanUrl: g('p-floorplanUrl') || bpValue,
+          imageUrl: g('p-imageUrl') || coverValue,
+        });
+        projectsCache = await listProjects(currentUser.uid);
+        resetProjectForm();
+        renderProjects();
+        setStatus('project-status', t('projSaved'));
+      } catch (err) {
+        setStatus('project-status', err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('db-signin-btn').addEventListener('click', async () => {
+      setStatus('db-auth-error', '');
+      try {
+        await signInGoogle();
+      } catch (err) {
+        setStatus('db-auth-error', err.message, true);
+      }
+    });
+
+    document.getElementById('db-signout-btn').addEventListener('click', () => logOutGoogle());
+
+    document.getElementById('db-copy-link-btn').addEventListener('click', () => {
+      if (!currentUser) return;
+      const shareUrl = `${window.location.origin}${window.location.pathname.replace('dashboard.html', 'index.html')}?studio=${encodeURIComponent(currentUser.uid)}`;
+      navigator.clipboard?.writeText(shareUrl).catch(() => {});
+      setStatus('identity-status', `${t('copied')} ${shareUrl}`);
+    });
+
+    document.getElementById('db-set-default-btn').addEventListener('click', async () => {
+      if (!currentUser || !studioExists) {
+        setStatus('identity-status', t('needStudio'), true);
+        return;
+      }
+      try {
+        await setDefaultShowcaseStudio(currentUser.uid);
+        setStatus('identity-status', t('homepageSet'));
+      } catch (err) {
+        setStatus('identity-status', err.message, true);
+      }
+    });
+
+    async function loadWorkspace(user) {
+      currentUser = user;
+      document.getElementById('db-user-email').textContent = user.email || '';
+      document.getElementById('db-preview-link').href = `./index.html?studio=${encodeURIComponent(user.uid)}`;
+      document.getElementById('db-set-default-btn').hidden = !(user.email === ADMIN_EMAIL && user.emailVerified);
+
+      let studio = null;
+      try {
+        studio = await fetchStudio(user.uid);
+      } catch (err) {
+        setStatus('identity-status', err.message, true);
+      }
+      studioExists = Boolean(studio);
+      fillIdentityForm(studio);
+
+      if (studioExists) {
+        try {
+          projectsCache = await listProjects(user.uid);
+        } catch { projectsCache = []; }
+        try {
+          inquiriesCache = await listInquiries(user.uid);
+        } catch { inquiriesCache = []; }
+      } else {
+        projectsCache = [];
+        inquiriesCache = [];
+      }
+      resetProjectForm();
+      renderProjects();
+      renderInquiries();
+    }
+
+    applyDashboardLang();
+
+    watchAuth(async (user) => {
+      document.getElementById('db-loading').hidden = true;
+      if (user) {
+        document.getElementById('db-auth-view').hidden = true;
+        document.getElementById('db-workspace').hidden = false;
+        document.getElementById('db-signout-btn').hidden = false;
+        await loadWorkspace(user);
+      } else {
+        currentUser = null;
+        document.getElementById('db-auth-view').hidden = false;
+        document.getElementById('db-workspace').hidden = true;
+        document.getElementById('db-signout-btn').hidden = true;
+      }
+    });
+  </script>
+</body>
+</html>
