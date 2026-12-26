@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Diwan Atelier — Trilingual Engine (English / Central Kurdish / Arabic)
+   Telarsazan — Trilingual Engine (English / Central Kurdish / Arabic)
    Supports instant in-place switching with RTL layout & localStorage persistence.
    ========================================================================== */
 (function () {
@@ -8,33 +8,33 @@
 
   const BRAND = {
     en: {
-      studio: "Diwan Atelier",
-      wordmark: "DIWAN",
-      fullUpper: "DIWAN ATELIER",
+      studio: "Telarsazan",
+      wordmark: "TELARSAZAN",
+      fullUpper: "TELARSAZAN",
       architect: "Lanya Kareem",
-      email: "hello@diwanatelier.studio",
-      pressEmail: "press@diwanatelier.studio",
-      careersEmail: "studio@diwanatelier.studio",
+      email: "hello@telarsazan.studio",
+      pressEmail: "press@telarsazan.studio",
+      careersEmail: "studio@telarsazan.studio",
       region: "Erbil & Dubai",
     },
     ku: {
-      studio: "ئەتێلیێی دیوان",
-      wordmark: "دیوان",
-      fullUpper: "ئەتێلیێی دیوان",
+      studio: "تەلارسازان",
+      wordmark: "تەلارسازان",
+      fullUpper: "تەلارسازان",
       architect: "لانیا کەریم",
-      email: "hello@diwanatelier.studio",
-      pressEmail: "press@diwanatelier.studio",
-      careersEmail: "studio@diwanatelier.studio",
+      email: "hello@telarsazan.studio",
+      pressEmail: "press@telarsazan.studio",
+      careersEmail: "studio@telarsazan.studio",
       region: "هەولێر و دوبەی",
     },
     ar: {
-      studio: "أتيليه ديوان",
-      wordmark: "ديوان",
-      fullUpper: "أتيليه ديوان",
+      studio: "تيلارسازان",
+      wordmark: "تيلارسازان",
+      fullUpper: "تيلارسازان",
       architect: "لانيا كريم",
-      email: "hello@diwanatelier.studio",
-      pressEmail: "press@diwanatelier.studio",
-      careersEmail: "studio@diwanatelier.studio",
+      email: "hello@telarsazan.studio",
+      pressEmail: "press@telarsazan.studio",
+      careersEmail: "studio@telarsazan.studio",
       region: "أربيل ودبي",
     },
   };
@@ -158,39 +158,49 @@
 
   const TITLES = {
     index: {
-      en: "Diwan Atelier — Lanya Kareem Interior Architecture & Spatial Design",
-      ku: "ئەتێلیێی دیوان — لانیا کەریم | تەلارسازی و دیزاینی ناوەوە",
-      ar: "أتيليه ديوان — لانيا كريم | العمارة الداخلية والتصميم المكاني",
+      en: "Telarsazan — Lanya Kareem Interior Architecture & Spatial Design",
+      ku: "تەلارسازان — لانیا کەریم | تەلارسازی و دیزاینی ناوەوە",
+      ar: "تيلارسازان — لانيا كريم | العمارة الداخلية والتصميم المكاني",
     },
     work: {
-      en: "Work & Commissions — Diwan Atelier Interior Architecture",
-      ku: "کار و پڕۆژەکان — ئەتێلیێی دیوان",
-      ar: "الأعمال والمشاريع — أتيليه ديوان",
+      en: "Work & Commissions — Telarsazan Interior Architecture",
+      ku: "کار و پڕۆژەکان — تەلارسازان",
+      ar: "الأعمال والمشاريع — تيلارسازان",
     },
     materials: {
-      en: "Material Library — Diwan Atelier Interior Architecture",
-      ku: "کتێبخانەی کەرەستە — ئەتێلیێی دیوان",
-      ar: "مكتبة المواد — أتيليه ديوان",
+      en: "Material Library — Telarsazan Interior Architecture",
+      ku: "کتێبخانەی کەرەستە — تەلارسازان",
+      ar: "مكتبة المواد — تيلارسازان",
     },
     practice: {
-      en: "Practice & Spatial Process — Diwan Atelier Interior Architecture",
-      ku: "پراکتیک و شێوازی کارکردن — ئەتێلیێی دیوان",
-      ar: "الممارسة والمنهجية المكانية — أتيليه ديوان",
+      en: "Practice & Spatial Process — Telarsazan Interior Architecture",
+      ku: "پراکتیک و شێوازی کارکردن — تەلارسازان",
+      ar: "الممارسة والمنهجية المكانية — تيلارسازان",
     },
     about: {
-      en: "About — Lanya Kareem | Diwan Atelier Interior Architecture",
-      ku: "دەربارە — لانیا کەریم | ئەتێلیێی دیوان",
-      ar: "عن الاستوديو — لانيا كريم | أتيليه ديوان",
+      en: "About — Lanya Kareem | Telarsazan Interior Architecture",
+      ku: "دەربارە — لانیا کەریم | تەلارسازان",
+      ar: "عن الاستوديو — لانيا كريم | تيلارسازان",
     },
     inquiries: {
-      en: "Inquiries — Diwan Atelier Interior Architecture",
-      ku: "پەیوەندی و داواکاری — ئەتێلیێی دیوان",
-      ar: "الاستفسارات — أتيليه ديوان",
+      en: "Inquiries — Telarsazan Interior Architecture",
+      ku: "پەیوەندی و داواکاری — تەلارسازان",
+      ar: "الاستفسارات — تيلارسازان",
     },
     "case-study": {
-      en: "Monograph — Diwan Atelier Interior Architecture",
-      ku: "مۆنۆگراف — ئەتێلیێی دیوان",
-      ar: "دراسة مشروع — أتيليه ديوان",
+      en: "Architectural Case Study Monograph | Telarsazan",
+      ku: "مۆنۆگراف و توێژینەوەی پڕۆژە | تەلارسازان",
+      ar: "دراسة مشروع معماري | تيلارسازان",
+    },
+    engineering: {
+      en: "Engineering Tools & Cost Estimator | Telarsazan",
+      ku: "ئامرازەکانی ئەندازیاری و خەمڵاندن | تەلارسازان",
+      ar: "أدوات الهندسة وتقدير التكلفة | تيلارسازان",
+    },
+    dashboard: {
+      en: "Client Studio Dashboard | Telarsazan",
+      ku: "داشبۆردی کڕیار و ستۆدیۆ | تەلارسازان",
+      ar: "لوحة تحكم الاستوديو | تيلارسازان",
     },
   };
 
@@ -468,11 +478,11 @@
       kicker: "Erbil &amp; Dubai<br>Interior Architecture",
       readBio: "Read Bio",
       displayWord: "ABOUT",
-      folioLeft: "Diwan Atelier Monograph",
-      archiveFolio: "Diwan Atelier Archive",
+      folioLeft: "Telarsazan Monograph",
+      archiveFolio: "Telarsazan Archive",
       sections: ["Practice & Perspective", "Core Disciplines", "Lectures & Essays", "Commissions"],
       prose1:
-        'I began my training in architectural drafting and sculptural cabinetmaking before founding Diwan Atelier in 2018. Working directly with timber, clay, and quarry stone early on shaped a conviction that still anchors every project: <strong>proportion should feel inevitable, circulation should read intuitively, and materials should improve with age.</strong>',
+        'I began my training in architectural drafting and sculptural cabinetmaking before founding Telarsazan in 2018. Working directly with timber, clay, and quarry stone early on shaped a conviction that still anchors every project: <strong>proportion should feel inevitable, circulation should read intuitively, and materials should improve with age.</strong>',
       prose2:
         "Whether carving a four-ton travertine island for a hillside residence, tuning acoustics inside a charred-cedar listening room, or opening vaulted limestone rooms to sunlit olive courtyards, I stay on site alongside masons and millworkers until the final piece is placed.",
       disciplines: [
@@ -508,11 +518,11 @@
       kicker: "هەولێر و دوبەی<br>تەلارسازیی ناوەوە",
       readBio: "خوێندنەوەی ژیاننامە",
       displayWord: "دەربارە",
-      folioLeft: "مۆنۆگرافی ئەتێلیێی دیوان",
-      archiveFolio: "ئەرشیڤی ئەتێلیێی دیوان",
+      folioLeft: "مۆنۆگرافی تەلارسازان",
+      archiveFolio: "ئەرشیڤی تەلارسازان",
       sections: ["پراکتیک و دیدگا", "بوارە سەرەکییەکان", "وتار و سیمینارەکان", "پڕۆژەکان"],
       prose1:
-        "مەشق و کارکردنم لە نەخشەسازیی تەلارسازی و دارتاشیدا دەست پێ کرد پێش دامەزراندنی ئەتێلیێی دیوان لە ساڵی ٢٠١٨. کارکردنی ڕاستەوخۆ لەگەڵ دار و قوڕ و بەرددا باوەڕێکی تێدا دروست کردم کە تا ئەمڕۆ بنەمای هەموو پڕۆژەیەکە: <strong>پێوەر دەبێت حەتمی بێت، جووڵە سروشتی بێت و کەرەستەکان لەگەڵ کاتدا جوانتر بن.</strong>",
+        "مەشق و کارکردنم لە نەخشەسازیی تەلارسازی و دارتاشیدا دەست پێ کرد پێش دامەزراندنی تەلارسازان لە ساڵی ٢٠١٨. کارکردنی ڕاستەوخۆ لەگەڵ دار و قوڕ و بەرددا باوەڕێکی تێدا دروست کردم کە تا ئەمڕۆ بنەمای هەموو پڕۆژەیەکە: <strong>پێوەر دەبێت حەتمی بێت، جووڵە سروشتی بێت و کەرەستەکان لەگەڵ کاتدا جوانتر بن.</strong>",
       prose2:
         "چ لە تاشینی دوورگەیەکی تراڤەرتینی چوار تۆنیدا بێت، یان ڕێکخستنی دەنگ لە ژوورێکی داری سووتاو، یان کردنەوەی هۆڵی بەردین بۆ حەوشەی زەیتوون، تا دانانی دوایین پارچە لە پاڵ وەستاکان دەمێنمەوە.",
       disciplines: [
@@ -548,11 +558,11 @@
       kicker: "أربيل ودبي<br>العمارة الداخلية",
       readBio: "اقرأ السيرة",
       displayWord: "عن الاستوديو",
-      folioLeft: "مجلد أتيليه ديوان",
-      archiveFolio: "أرشيف أتيليه ديوان",
+      folioLeft: "مجلد تيلارسازان",
+      archiveFolio: "أرشيف تيلارسازان",
       sections: ["الممارسة والرؤية", "التخصصات الأساسية", "المحاضرات والمقالات", "المشاريع"],
       prose1:
-        "بدأت مسيرتي في الرسم المعماري وصناعة الخزائن الفنية قبل تأسيس أتيليه ديوان عام ٢٠١٨. العمل المباشر مع الخشب والطين وحجر المحاجر رسّخ لدي قناعة ما زالت تقود كل مشروع: <strong>يجب أن تبدو النسب حتمية، والحركة بديهية، والمواد أجمل مع مرور الزمن.</strong>",
+        "بدأت مسيرتي في الرسم المعماري وصناعة الخزائن الفنية قبل تأسيس تيلارسازان عام ٢٠١٨. العمل المباشر مع الخشب والطين وحجر المحاجر رسّخ لدي قناعة ما زالت تقود كل مشروع: <strong>يجب أن تبدو النسب حتمية، والحركة بديهية، والمواد أجمل مع مرور الزمن.</strong>",
       prose2:
         "سواء في نحت جزيرة ترافرتين بوزن أربعة أطنان أو ضبط الصوتيات في غرفة استماع من الأرز المتفحم أو فتح قاعات حجرية مقببة نحو أفنية الزيتون، أبقى في الموقع بجانب البنّائين والنجارين حتى اكتمال آخر تفصيلة.",
       disciplines: [
@@ -689,7 +699,7 @@
   const PRACTICE_DATA = {
     en: {
       thesis:
-        "For over a decade, Diwan Atelier has shaped calm residential, hospitality, and gallery interiors anchored by light before ornament—uniting structural architecture, honest stone and timber, and bespoke 1:1 millwork into spaces built to age with quiet clarity.",
+        "For over a decade, Telarsazan has shaped calm residential, hospitality, and gallery interiors anchored by light before ornament—uniting structural architecture, honest stone and timber, and bespoke 1:1 millwork into spaces built to age with quiet clarity.",
       photoCap: "Erbil studio drafting desk — section cuts, joinery details, and travertine samples.",
       caps: [
         ["Spatial Architecture", "Full interior envelope restructuring, threshold choreography, structural stair geometry, and window-reveal daylight modeling from schematic plan through permit set."],
@@ -706,7 +716,7 @@
     },
     ku: {
       thesis:
-        "زیاتر لە دەیەیەکە ئەتێلیێی دیوان دیزاینی ناوەوەی ماڵ و میوانداری و گەلەری دەکات بە پێشخستنی ڕووناکی لە پێش ڕازاندنەوە؛ یەکخستنی تەلارسازی و بەرد و داری سروشتی و دارتاشیی تایبەت بۆ شوێنێک کە بە ڕوونییەوە دەژی.",
+        "زیاتر لە دەیەیەکە تەلارسازان دیزاینی ناوەوەی ماڵ و میوانداری و گەلەری دەکات بە پێشخستنی ڕووناکی لە پێش ڕازاندنەوە؛ یەکخستنی تەلارسازی و بەرد و داری سروشتی و دارتاشیی تایبەت بۆ شوێنێک کە بە ڕوونییەوە دەژی.",
       photoCap: "مێزی نەخشەسازیی ستۆدیۆی هەولێر — بڕگەی دیوار، وردەکاریی دارتاشی و نموونەی تراڤەرتین.",
       caps: [
         ["تەلارسازیی فەزا", "دووبارە داڕشتنەوەی پێکهاتەی ناوەوە، دیزاینی دەروازە و پلیکانە و خوێندنەوەی ڕووناکیی ڕۆژ لە بیرۆکەوە تا نەخشەی کۆتایی."],
@@ -723,7 +733,7 @@
     },
     ar: {
       thesis:
-        "لأكثر من عقد، صاغ أتيليه ديوان مساحات سكنية وفندقية وثقافية هادئة تضع الضوء قبل الزخرفة—موحدةً العمارة الإنشائية والحجر والخشب الصادقين والنجارة المصممة خصيصاً في فراغات تشيخ بوضوح وهدوء.",
+        "لأكثر من عقد، صاغ تيلارسازان مساحات سكنية وفندقية وثقافية هادئة تضع الضوء قبل الزخرفة—موحدةً العمارة الإنشائية والحجر والخشب الصادقين والنجارة المصممة خصيصاً في فراغات تشيخ بوضوح وهدوء.",
       photoCap: "طاولة الرسم في استوديو أربيل — مقاطع معمارية وتفاصيل نجارة وعينات ترافرتين.",
       caps: [
         ["العمارة المكانية", "إعادة هيكلة الغلاف الداخلي وتنسيق العتبات وهندسة السلالم ودراسة إضاءة النهار من المخطط الأولي حتى رسومات التنفيذ."],
@@ -766,8 +776,8 @@
       dossierBtn: "Request Dossier ↗",
       faqKicker: "Frequently Asked",
       faqs: [
-        ["Press & publication inquiries", "For high-resolution monograph photography, architectural drawings, or interview requests with Lanya Kareem, email press@diwanatelier.studio with publication name and deadline."],
-        ["Careers & studio portfolios", "We welcome portfolios from interior architects, technical detailers, and millwork specialists year-round. Send a single PDF under 12MB to studio@diwanatelier.studio."],
+        ["Press & publication inquiries", "For high-resolution monograph photography, architectural drawings, or interview requests with Lanya Kareem, email press@telarsazan.studio with publication name and deadline."],
+        ["Careers & studio portfolios", "We welcome portfolios from interior architects, technical detailers, and millwork specialists year-round. Send a single PDF under 12MB to studio@telarsazan.studio."],
         ["Artisan & quarry collaborations", "Ceramicists, stonemasons, metal foundries, and weavers are invited to submit physical finish samples to our Erbil material library by appointment."],
         ["Geographic reach & minimum scope", "While rooted in Erbil and Dubai, we work regionally and internationally (including Europe and Japan) on full architectural interiors and ground-up collaborations."],
       ],
@@ -802,8 +812,8 @@
       dossierBtn: "داواکردنی فایل ↗",
       faqKicker: "پرسیارە باوەکان",
       faqs: [
-        ["داواکاریی ڕۆژنامەوانی و بڵاوکردنەوە", "بۆ وێنەی بەرزکوالیتی و نەخشە و داواکاریی چاوپێکەوتن لەگەڵ لانیا کەریم، پەیوەندی بە press@diwanatelier.studio بکە."],
-        ["هەلی کار و پۆرتفۆلیۆ", "بەدرێژایی ساڵ پێشوازی لە پۆرتفۆلیۆی تەلارسازان و شارەزایانی دارتاشی دەکەین لە ڕێگەی studio@diwanatelier.studio."],
+        ["داواکاریی ڕۆژنامەوانی و بڵاوکردنەوە", "بۆ وێنەی بەرزکوالیتی و نەخشە و داواکاریی چاوپێکەوتن لەگەڵ لانیا کەریم، پەیوەندی بە press@telarsazan.studio بکە."],
+        ["هەلی کار و پۆرتفۆلیۆ", "بەدرێژایی ساڵ پێشوازی لە پۆرتفۆلیۆی تەلارسازان و شارەزایانی دارتاشی دەکەین لە ڕێگەی studio@telarsazan.studio."],
         ["هاوکاریی هونەرمەند و کانەکانی بەرد", "سیرامیکسازان و بەردتاشان و وەستاکان دەتوانن نموونەی کارەکانیان بە مەوعید بنێرن بۆ کتێبخانەی کەرەستەکانمان لە هەولێر."],
         ["سنووری جوگرافی و قەبارەی کار", "بنکەی سەرەکیمان لە هەولێر و دوبەییە، بەڵام لە ئەورووپا و ژاپۆن و تەواوی ناوچەکەش کار دەکەین."],
       ],
@@ -816,7 +826,7 @@
     ar: {
       kicker: "(مشاريع جديدة)",
       role: "المعمارية الرئيسية",
-      sub: "نقبل مجموعة منتقاة من المساكن الجديدة والترميمات التراثية ومساحات الضيافة الحميمة كل عام. شاركنا تفاصيل موقعك وسيرد استوديو ديوان خلال ٤٨ ساعة عمل.",
+      sub: "نقبل مجموعة منتقاة من المساكن الجديدة والترميمات التراثية ومساحات الضيافة الحميمة كل عام. شاركنا تفاصيل موقعك وسيرد استوديو تيلارسازان خلال ٤٨ ساعة عمل.",
       lead: "أخبرنا عن موقعك والجدول الزمني وتطلعاتك المكانية.",
       scopes: ["مسكن خاص", "ترميم تراثي", "ضيافة / صالون", "معرض / ثقافي"],
       labels: {
@@ -838,8 +848,8 @@
       dossierBtn: "اطلب الملف ↗",
       faqKicker: "الأسئلة الشائعة",
       faqs: [
-        ["الصحافة والنشر", "لصور المشاريع عالية الدقة والرسومات المعمارية أو طلبات المقابلات مع لانيا كريم، راسل press@diwanatelier.studio."],
-        ["الوظائف وملفات الأعمال", "نرحب بملفات المعماريين الداخليين ومتخصصي التفاصيل والنجارة على مدار العام عبر studio@diwanatelier.studio."],
+        ["الصحافة والنشر", "لصور المشاريع عالية الدقة والرسومات المعمارية أو طلبات المقابلات مع لانيا كريم، راسل press@telarsazan.studio."],
+        ["الوظائف وملفات الأعمال", "نرحب بملفات المعماريين الداخليين ومتخصصي التفاصيل والنجارة على مدار العام عبر studio@telarsazan.studio."],
         ["التعاون مع الحرفيين والمحاجر", "ندعو الخزافين والحجّارين والنساجين لتقديم عينات مادية إلى مكتبة المواد في أربيل بموعد مسبق."],
         ["النطاق الجغرافي", "ينطلق عملنا من أربيل ودبي، وننفذ مشاريع معمارية متكاملة إقليمياً ودولياً بما في ذلك أوروبا واليابان."],
       ],
@@ -1002,6 +1012,37 @@
     if (TITLES[pageKey]) {
       document.title = TITLES[pageKey][lang];
     }
+
+    // Dynamic canonical, OpenGraph & Twitter URL/title/locale syncing
+    try {
+      const canonicalUrl = window.location.origin + window.location.pathname;
+      let canLink = document.querySelector('link[rel="canonical"]');
+      if (!canLink) {
+        canLink = document.createElement("link");
+        canLink.rel = "canonical";
+        document.head.appendChild(canLink);
+      }
+      canLink.href = canonicalUrl;
+
+      const setMeta = (selector, attrName, attrVal, content) => {
+        let m = document.querySelector(selector);
+        if (!m) {
+          m = document.createElement("meta");
+          m.setAttribute(attrName, attrVal);
+          document.head.appendChild(m);
+        }
+        m.setAttribute("content", content);
+      };
+      setMeta('meta[property="og:url"]', "property", "og:url", canonicalUrl);
+      setMeta('meta[property="og:title"]', "property", "og:title", document.title);
+      setMeta('meta[name="twitter:title"]', "name", "twitter:title", document.title);
+      setMeta(
+        'meta[property="og:locale"]',
+        "property",
+        "og:locale",
+        lang === "ku" ? "ckb_IQ" : lang === "ar" ? "ar_IQ" : "en_US"
+      );
+    } catch {}
 
     // Header buttons
     const navAbout = document.querySelector(".nav-about-btn");

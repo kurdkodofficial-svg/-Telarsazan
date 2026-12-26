@@ -1,5 +1,5 @@
 // ==========================================================================
-// Diwan Atelier — Shared Firebase Client (ESM CDN Modular SDK v11.4.0)
+// Telarsazan — Shared Firebase Client (ESM CDN Modular SDK v11.4.0)
 // Handles Google Auth, Firestore CRUD, client image compression, and public
 // portfolio hydration across all multi-page HTML views.
 // ==========================================================================
@@ -481,7 +481,7 @@ function pickLocalized(obj, baseKey, lang, fallback) {
 function renderBrandLogoInHeader(studio, lang) {
   const headerInner = document.querySelector('.site-header-inner');
   if (!headerInner) return;
-  const studioName = pickLocalized(studio, 'studioName', lang, 'Diwan Atelier');
+  const studioName = pickLocalized(studio, 'studioName', lang, 'Telarsazan');
   const logoUrl = studio.logoUrl && isSafeImageUrl(studio.logoUrl) ? studio.logoUrl : '';
 
   let brandAnchor = headerInner.querySelector('.site-live-brand');
@@ -613,37 +613,11 @@ export function applyLiveStudioToPage(data) {
     }
   }
 
-  // Render live engineering credentials strip on about.html when provided
-  if (leadEssay) {
-    const hasCreds = studio.licenseNumber || studio.yearsExperience || studio.completedAreaSqm || studio.teamSize || studio.certifications;
-    let strip = document.getElementById('live-eng-credentials');
-    if (hasCreds) {
-      if (!strip) {
-        strip = document.createElement('div');
-        strip.id = 'live-eng-credentials';
-        strip.className = 'eng-credentials-strip';
-        leadEssay.parentElement?.insertBefore(strip, leadEssay.nextSibling);
-      }
-      const lbl = lang === 'ku'
-        ? { lic: 'مۆڵەتی ئەندازیاری', yrs: 'ساڵانی ئەزموون', area: 'کۆی ڕووبەری جێبەجێکراو', team: 'ئەندامانی تیم', cert: 'بڕوانامە و ئەندامێتی' }
-        : lang === 'ar'
-          ? { lic: 'رقم الترخيص الهندسي', yrs: 'سنوات الخبرة', area: 'المساحة المنجزة', team: 'فريق العمل', cert: 'الشهادات والعضويات' }
-          : { lic: 'Engineering License', yrs: 'Experience', area: 'Built Area', team: 'Team Size', cert: 'Accreditations' };
-      const items = [];
-      if (studio.licenseNumber) items.push(`<div><span class="eng-cred-label">${escapeHtml(lbl.lic)}</span><span class="eng-cred-val">${escapeHtml(studio.licenseNumber)}</span></div>`);
-      if (studio.yearsExperience) items.push(`<div><span class="eng-cred-label">${escapeHtml(lbl.yrs)}</span><span class="eng-cred-val">${escapeHtml(studio.yearsExperience)}</span></div>`);
-      if (studio.completedAreaSqm) items.push(`<div><span class="eng-cred-label">${escapeHtml(lbl.area)}</span><span class="eng-cred-val">${escapeHtml(studio.completedAreaSqm)}</span></div>`);
-      if (studio.teamSize) items.push(`<div><span class="eng-cred-label">${escapeHtml(lbl.team)}</span><span class="eng-cred-val">${escapeHtml(studio.teamSize)}</span></div>`);
-      if (studio.certifications) items.push(`<div class="eng-cred-certs">${escapeHtml(lbl.cert)}: ${escapeHtml(studio.certifications)}</div>`);
-      strip.innerHTML = items.join('');
-    }
-  }
-
   // Inquiries direct architect block
   const dirBlock = document.querySelector('.direct-block');
   if (dirBlock && architectName) {
     const roleLabel = window.DIWAN_I18N?.INQUIRIES_DATA?.[lang]?.role || 'Principal Architect';
-    const mail = studio.publicEmail || 'hello@diwanatelier.studio';
+    const mail = studio.publicEmail || 'hello@telarsazan.studio';
     dirBlock.innerHTML = `${escapeHtml(architectName)}<br>${escapeHtml(roleLabel)}<br><a href="mailto:${escapeHtml(mail)}" class="direct-email-link">${escapeHtml(mail)}</a>`;
   }
 

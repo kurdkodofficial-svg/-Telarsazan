@@ -3,9 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Client Studio Dashboard — Diwan Atelier</title>
-  <meta name="description" content="Manage your studio name, logo, trilingual bio, portfolio projects, photography, and client inquiries.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- SEO:START -->
+  <title>Client Studio Dashboard | Telarsazan</title>
+  <meta name="description" content="Private client dashboard to customize your Telarsazan studio identity, logo, engineering credentials, projects, blueprints, and private client inquiries.">
+  <meta name="keywords" content="Telarsazan dashboard, تەلارسازان">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111111">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Telarsazan — تەلارسازان">
+  <meta property="og:title" content="Client Studio Dashboard | Telarsazan">
+  <meta property="og:description" content="Private client dashboard to customize your Telarsazan studio identity, logo, engineering credentials, projects, blueprints, and private client inquiries.">
+  <meta property="og:image" content="https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/arch_bigsur_concrete_cantilever_1794886924389.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ckb_IQ">
+  <meta property="og:locale:alternate" content="ar_IQ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Client Studio Dashboard | Telarsazan">
+  <meta name="twitter:description" content="Private client dashboard to customize your Telarsazan studio identity, logo, engineering credentials, projects, blueprints, and private client inquiries.">
+  <meta name="twitter:image" content="https://www.gstatic.com/aistudio/starter-apps/assets/interior-architect-portfolio/arch_bigsur_concrete_cantilever_1794886924389.jpg">
+  <!-- SEO:END -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./i18n.css">
@@ -15,13 +33,14 @@
 <body>
   <header class="db-header">
     <div class="db-header-inner">
-      <a href="./index.html" class="db-brand" id="db-brand-link">Diwan Atelier</a>
+      <a href="./index.html" class="db-brand" id="db-brand-link">Telarsazan</a>
       <div class="db-header-actions">
         <div class="lang-switcher" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-set-lang="ku" aria-pressed="false">کوردی</button>
           <button type="button" class="lang-btn" data-set-lang="ar" aria-pressed="false">عربي</button>
         </div>
+        <a href="./User-Guide-Architects.docx" download="Telarsazan-User-Guide.docx" class="db-link-btn" id="db-guide-link">Word Guide</a>
         <a href="./index.html" class="db-link-btn" id="db-back-home">Portfolio</a>
         <button type="button" class="db-link-btn" id="db-signout-btn" hidden>Sign Out</button>
       </div>
@@ -39,7 +58,10 @@
       <p class="db-auth-kicker" id="txt-auth-kicker">Client Studio Portal</p>
       <h1 class="db-auth-title" id="txt-auth-title">Customize your architecture portfolio</h1>
       <p class="db-auth-desc" id="txt-auth-desc">Sign in with Google to update your studio name, upload your logo, describe your work in English, Kurdish, and Arabic, and publish your photography.</p>
-      <button type="button" class="db-btn-primary" id="db-signin-btn">Sign in with Google</button>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+        <button type="button" class="db-btn-primary" id="db-signin-btn">Sign in with Google</button>
+        <a href="./User-Guide-Architects.docx" download="Telarsazan-User-Guide.docx" class="db-link-btn" id="db-guide-auth-link">Download User Guide (.docx)</a>
+      </div>
       <p class="db-status is-error" id="db-auth-error" role="alert"></p>
     </section>
 
@@ -90,30 +112,30 @@
           <div class="db-grid-3">
             <div class="db-field">
               <label for="f-studioNameEn" class="db-label" id="lbl-sn-en">Studio Name (English) *</label>
-              <input id="f-studioNameEn" class="db-input" required maxlength="80" placeholder="Diwan Atelier">
+              <input id="f-studioNameEn" class="db-input" required maxlength="80" placeholder="Telarsazan">
             </div>
             <div class="db-field">
               <label for="f-studioNameKu" class="db-label" id="lbl-sn-ku">ناوی ستۆدیۆ (کوردی)</label>
-              <input id="f-studioNameKu" class="db-input" dir="rtl" maxlength="80" placeholder="ئەتێلیێی دیوان">
+              <input id="f-studioNameKu" class="db-input" dir="rtl" maxlength="80" placeholder="تەلارسازان">
             </div>
             <div class="db-field">
               <label for="f-studioNameAr" class="db-label" id="lbl-sn-ar">اسم الاستوديو (العربية)</label>
-              <input id="f-studioNameAr" class="db-input" dir="rtl" maxlength="80" placeholder="أتيليه ديوان">
+              <input id="f-studioNameAr" class="db-input" dir="rtl" maxlength="80" placeholder="تيلارسازان">
             </div>
           </div>
 
           <div class="db-grid-3">
             <div class="db-field">
               <label for="f-wordmarkEn" class="db-label" id="lbl-wm-en">Footer Wordmark (EN)</label>
-              <input id="f-wordmarkEn" class="db-input" maxlength="24" placeholder="DIWAN">
+              <input id="f-wordmarkEn" class="db-input" maxlength="24" placeholder="TELARSAZAN">
             </div>
             <div class="db-field">
               <label for="f-wordmarkKu" class="db-label" id="lbl-wm-ku">وشەی فۆتەر (کوردی)</label>
-              <input id="f-wordmarkKu" class="db-input" dir="rtl" maxlength="24" placeholder="دیوان">
+              <input id="f-wordmarkKu" class="db-input" dir="rtl" maxlength="24" placeholder="تەلارسازان">
             </div>
             <div class="db-field">
               <label for="f-wordmarkAr" class="db-label" id="lbl-wm-ar">شعار التذييل (العربية)</label>
-              <input id="f-wordmarkAr" class="db-input" dir="rtl" maxlength="24" placeholder="ديوان">
+              <input id="f-wordmarkAr" class="db-input" dir="rtl" maxlength="24" placeholder="تيلارسازان">
             </div>
           </div>
 
@@ -156,36 +178,6 @@
               <label for="f-instagramHandle" class="db-label" id="lbl-ig">Instagram Handle</label>
               <input id="f-instagramHandle" class="db-input" maxlength="80" placeholder="@your.studio">
             </div>
-          </div>
-
-          <hr class="db-divider">
-          <h3 class="db-section-title" style="font-size:15px;margin-bottom:14px;" id="txt-creds-heading">Engineering Credentials &amp; Practice Scale</h3>
-
-          <div class="db-grid-2">
-            <div class="db-field">
-              <label for="f-licenseNumber" class="db-label" id="lbl-lic">Engineering License / Syndicate No.</label>
-              <input id="f-licenseNumber" class="db-input" maxlength="60" placeholder="KEU-4821 / RIBA-902">
-            </div>
-            <div class="db-field">
-              <label for="f-yearsExperience" class="db-label" id="lbl-yrs">Years of Practice</label>
-              <input id="f-yearsExperience" class="db-input" maxlength="24" placeholder="14+ Years">
-            </div>
-          </div>
-
-          <div class="db-grid-2">
-            <div class="db-field">
-              <label for="f-completedAreaSqm" class="db-label" id="lbl-comp-area">Completed Built Area (m²)</label>
-              <input id="f-completedAreaSqm" class="db-input" maxlength="40" placeholder="42,000 m²">
-            </div>
-            <div class="db-field">
-              <label for="f-teamSize" class="db-label" id="lbl-team">Engineers &amp; Architects</label>
-              <input id="f-teamSize" class="db-input" maxlength="24" placeholder="18 Specialists">
-            </div>
-          </div>
-
-          <div class="db-field">
-            <label for="f-certifications" class="db-label" id="lbl-certs">Certifications &amp; Memberships</label>
-            <input id="f-certifications" class="db-input" maxlength="300" placeholder="Kurdistan Engineers Union, LEED AP, ISO 19650 BIM">
           </div>
 
           <hr class="db-divider">
@@ -457,6 +449,9 @@
 
     const UI = {
       en: {
+        brandName: 'Telarsazan',
+        guideShort: 'Word Guide',
+        guideLong: 'Download User Guide (.docx)',
         portfolio: 'Portfolio',
         signOut: 'Sign Out',
         loading: 'Loading studio workspace…',
@@ -514,6 +509,9 @@
         removeBp: 'Remove Blueprint',
       },
       ku: {
+        brandName: 'تەلارسازان',
+        guideShort: 'ڕێبەری Word',
+        guideLong: 'داگرتنی ڕێبەری بەکارهێنان (.docx)',
         portfolio: 'پۆرتفۆلیۆ',
         signOut: 'چوونەدەرەوە',
         loading: 'بارکردنی داشبۆردی ستۆدیۆ…',
@@ -571,6 +569,9 @@
         removeBp: 'لابردنی نەخشە',
       },
       ar: {
+        brandName: 'تيلارسازان',
+        guideShort: 'دليل Word',
+        guideLong: 'تحميل دليل الاستخدام (.docx)',
         portfolio: 'المعرض',
         signOut: 'تسجيل الخروج',
         loading: 'جارٍ تحميل لوحة الاستوديو…',
@@ -645,6 +646,9 @@
 
     function applyDashboardLang() {
       const map = {
+        'db-brand-link': 'brandName',
+        'db-guide-link': 'guideShort',
+        'db-guide-auth-link': 'guideLong',
         'db-back-home': 'portfolio',
         'db-signout-btn': 'signOut',
         'db-loading-text': 'loading',
@@ -741,26 +745,6 @@
         span.className = 'db-preview-empty';
         span.id = 'txt-no-cover';
         span.textContent = t('noCover');
-        box.appendChild(span);
-      }
-    }
-
-    function updateBpPreview(url) {
-      const box = document.getElementById('bp-preview');
-      const safeUrl = url && isSafeImageUrl(url) ? url : '';
-      bpValue = safeUrl;
-      box.innerHTML = '';
-      if (safeUrl) {
-        const img = document.createElement('img');
-        img.src = safeUrl;
-        img.alt = 'Floorplan blueprint';
-        img.style.objectFit = 'contain';
-        box.appendChild(img);
-      } else {
-        const span = document.createElement('span');
-        span.className = 'db-preview-empty';
-        span.id = 'txt-no-bp';
-        span.textContent = getLang() === 'ku' ? 'بێ نەخشە' : getLang() === 'ar' ? 'بدون مخطط' : 'No blueprint';
         box.appendChild(span);
       }
     }

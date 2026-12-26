@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>./index.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="./index.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ckb" href="./index.html?lang=ku"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="./index.html?lang=ar"/>
+  </url>
+  <url>
+    <loc>./work.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="./work.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ckb" href="./work.html?lang=ku"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="./work.html?lang=ar"/>
+  </url>
+  <url>
+    <loc>./engineering.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="./engineering.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ckb" href="./engineering.html?lang=ku"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="./engineering.html?lang=ar"/>
+  </url>
+  <url>
+    <loc>./case-study.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="./case-study.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ckb" href="./case-study.html?lang=ku"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="./case-study.html?lang=ar"/>
+  </url>
+  <url>
+    <loc>./materials.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="./materials.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ckb" href="./materials.html?lang=ku"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="./materials.html?lang=ar"/>
+  </url>
+  <url>
+    <loc>./practice.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="./practice.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ckb" href="./practice.html?lang=ku"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="./practice.html?lang=ar"/>
+  </url>
+  <url>
+    <loc>./about.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="./about.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ckb" href="./about.html?lang=ku"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="./about.html?lang=ar"/>
+  </url>
+  <url>
+    <loc>./inquiries.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="./inquiries.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ckb" href="./inquiries.html?lang=ku"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="./inquiries.html?lang=ar"/>
+  </url>
+</urlset>
